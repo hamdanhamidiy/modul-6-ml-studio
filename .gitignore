@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.streamlit/secrets.toml
+.ipynb_checkpoints/
+.pdm-python
+models/*
+!models/README.txt
+*.pt
+*.keras
+*.safetensors
+*.pkl
+*.joblib
+extra_model/*.zip
