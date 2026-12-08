@@ -4,12 +4,6 @@
 .stApp h1,.stApp h2,.stApp h3,.stApp p,.stApp label,.stApp button,.stApp [data-testid="stMetricValue"]{font-family:var(--sans)}
 [data-testid="stHeader"]{background:rgba(245,245,247,.9);backdrop-filter:blur(16px)}
 .block-container,[data-testid="stMainBlockContainer"]{max-width:1360px;padding:3.2rem clamp(20px,4vw,58px) 3rem}
-[data-testid="stSidebar"]{background:#fff;border-right:1px solid var(--line)}
-[data-testid="stSidebar"] [data-testid="stSidebarContent"]{padding:2rem 1.2rem}
-[data-testid="stSidebar"] .stRadio label{padding:.55rem .4rem;border-radius:8px;transition:background .22s;gap:.6rem}
-[data-testid="stSidebar"] .stRadio label:hover{background:#eef0f8}
-[data-testid="stSidebar"] .stRadio label:has(input:checked){background:#e9edff;color:#2447de;font-weight:600}
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p{font-size:.88rem}
 .brand{display:flex;gap:12px;align-items:center;margin-bottom:26px}
 .brandmark{width:38px;height:38px;background:var(--accent);color:white;display:grid;place-items:center;border-radius:10px;font-size:23px;font-weight:600;letter-spacing:-.1em}
 .brandname{font-size:23px;font-weight:600;letter-spacing:-.055em;line-height:1}
@@ -60,3 +54,44 @@
 @media(max-width:760px){.block-container,[data-testid="stMainBlockContainer"]{padding:2rem 18px}.hero{min-height:auto;padding:12px 0 4px}.hero h1{font-size:3.2rem}.hero .herofoot{margin-top:18px}.workflow{grid-template-columns:repeat(2,1fr)}.workflow div{padding:12px}.workflow div:nth-child(2){border-right:0}.tile{min-height:220px}.mast{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.ms-in{animation:none}*,*::before,*::after{scroll-behavior:auto!important}.tile,.tile svg,[data-testid="stButton"] button{transition:none!important}#ms-cursor{display:none}}
 @media(pointer:coarse){#ms-cursor{display:none}}
+
+/* Top navigation: native Streamlit controls, no overlay sidebar. */
+[data-testid="stSidebar"],[data-testid="stSidebarCollapsedControl"],[data-testid="stSidebarCollapseButton"]{display:none!important}
+.st-key-topnav{background:var(--paper);border-bottom:1px solid var(--line);padding:0 0 14px;min-width:0}
+.st-key-topnav [data-testid="stHorizontalBlock"]{align-items:center;gap:20px}
+.st-key-topnav [data-testid="stVerticalBlock"]{gap:0}
+.st-key-topnav .brand{margin:0;gap:10px;white-space:nowrap}
+.st-key-topnav .brandmark{width:36px;height:36px;border-radius:9px;flex-shrink:0}
+.st-key-topnav .brandname{font-size:22px;letter-spacing:-.045em}
+.st-key-topnav .brandname small{font-size:9px;margin-top:6px}
+.st-key-topnav [role="radiogroup"]{display:flex;flex-direction:row;justify-content:flex-end;gap:5px;flex-wrap:nowrap;align-items:center;min-width:0}
+.st-key-topnav [data-testid="stRadio"]{width:100%;min-width:0}
+.st-key-topnav [role="radiogroup"] label{margin:0!important;min-width:0;min-height:42px;padding:8px clamp(9px,1.25vw,20px);display:flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:7px;cursor:pointer;transition:background .2s,border-color .2s,color .2s;position:relative}
+.st-key-topnav [role="radiogroup"] label>div:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;padding:0}
+.st-key-topnav [role="radiogroup"] label p{font:500 14px var(--sans);white-space:nowrap;margin:0!important;color:#444954}
+.st-key-topnav [role="radiogroup"] label:has(input:checked){border-color:#d5dcf9;background:#e9edff}
+.st-key-topnav [role="radiogroup"] label:has(input:checked) p{color:var(--accent);font-weight:600}
+.st-key-topnav [role="radiogroup"] label:hover{background:#e9ebf3}
+.st-key-topnav [role="radiogroup"] label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.page-meta{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font:10px/1.5 var(--mono);letter-spacing:.025em;padding:3px 0}
+.hero{min-height:250px;padding:10px 0 12px}
+.hero h1{font-size:clamp(2.7rem,4.5vw,4.8rem);line-height:1.02}
+.hero .kicker{margin-bottom:14px}
+.herofoot{margin-top:18px!important}
+.block-container,[data-testid="stMainBlockContainer"]{padding-top:3.1rem}
+[data-testid="stElementContainer"]:has(iframe[height="0"]){min-height:0!important;height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
+@media(max-width:820px){
+  .st-key-topnav [data-testid="stHorizontalBlock"]{flex-wrap:wrap!important;gap:10px!important}
+  .st-key-topnav [data-testid="stHorizontalBlock"]>[data-testid="stColumn"],.st-key-topnav [data-testid="stHorizontalBlock"]>[data-testid="column"]{flex:1 1 100%!important;width:100%!important;min-width:0!important}
+  .st-key-topnav [role="radiogroup"]{justify-content:space-between;gap:3px;overflow:visible}
+  .st-key-topnav [role="radiogroup"] label{flex:1 1 0;padding:8px 5px;min-height:44px}
+  .st-key-topnav [role="radiogroup"] label p{font-size:clamp(11px,3.3vw,14px)}
+  .st-key-topnav .brandname{font-size:21px}
+  .page-meta{font-size:9px;flex-wrap:wrap;gap:3px}
+  .block-container,[data-testid="stMainBlockContainer"]{padding:2.8rem 18px 2rem!important}
+  .hero{min-height:0;padding:5px 0 6px}
+  .hero h1{font-size:clamp(2.4rem,9vw,3.6rem);letter-spacing:-.055em}
+  .hero p{font-size:.96rem}
+  .tile{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){.st-key-topnav [role="radiogroup"] label{transition:none}}

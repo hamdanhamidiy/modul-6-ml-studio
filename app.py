@@ -6,7 +6,7 @@ from pathlib import Path
 import json
 import streamlit.components.v1 as components
 
-st.set_page_config(page_title='ML Studio | Modul 06', layout='wide', initial_sidebar_state='expanded')
+st.set_page_config(page_title='ML Studio | Modul 06', layout='wide', initial_sidebar_state='collapsed')
 ASSETS = Path(__file__).parent / 'assets'
 st.markdown('<style>' + (ASSETS / 'studio.css').read_text(encoding='utf-8') + '</style>', unsafe_allow_html=True)
 components.html((ASSETS / 'motion_runtime.html').read_text(encoding='utf-8'), height=0, scrolling=False)
@@ -24,14 +24,13 @@ def tabular_model():
     return ml.load_tabular()
 
 def hero(index, title, desc):
-    mode = {'00':'overview', '01':'image', '02':'text', '03':'tabular'}[index[:2]]
-    headings = {'overview':'Machine learning.<br><em>In motion.</em>', 'image':'See the pattern.<br><em>Classify it.</em>', 'text':'Read between<br><em>the lines.</em>', 'tabular':'Find the signal.<br><em>In the data.</em>'}
-    st.markdown('<div class="mast"><strong>ML STUDIO / MODULE 06</strong><span>INFORMATICS LAB · UMM / 2026</span></div>', unsafe_allow_html=True)
-    left, right = st.columns([1.05, 1], gap='large')
+    mode = {'00':'overview', '01':'image', '02':'text', '03':'tabular'}.get(index[:2], 'overview')
+    headings = {'overview':'Transfer learning.<br><em>Model deployment.</em>', 'image':'Image<br><em>classification.</em>', 'text':'Sentiment<br><em>classification.</em>', 'tabular':'Tabular<br><em>classification.</em>'}
+    left, right = st.columns([1.08, 1], gap='large', vertical_alignment='center')
     with left:
         st.markdown(f'<div class="hero ms-in"><div class="kicker">{index}</div><h1>{headings[mode]}</h1><p>{desc}</p><div class="herofoot">TRANSFER LEARNING / WEB DEPLOYMENT</div></div>', unsafe_allow_html=True)
     with right:
-        components.html((ASSETS / 'motion.html').read_text(encoding='utf-8').replace('__MODE__', json.dumps(mode)), height=306, scrolling=False)
+        components.html((ASSETS / 'motion.html').read_text(encoding='utf-8').replace('__MODE__', json.dumps(mode)), height=284, scrolling=False)
 
 def model_art(kind):
     if kind == 'image':
@@ -68,41 +67,36 @@ def result(probs, title='Hasil prediksi'):
         st.write(f'{k.title()} · {v:.2%}')
         st.progress(float(min(max(v,0),1)))
 
-with st.sidebar:
-    st.markdown('<div class="brand"><div class="brandmark">M/</div><div class="brandname">ML Studio<small>INFORMATICS LAB / 06</small></div></div>', unsafe_allow_html=True)
-    st.caption('Universitas Muhammadiyah Malang')
-    page = st.radio('WORKSPACE', ['Overview','Image classification','Text classification','Tabular classification'], label_visibility='collapsed', key='studio_page')
-    st.divider()
-    st.caption('MODEL AVAILABILITY')
-    for key,name in [('image','ResNet101'),('text','BERT'),('tabular','TabNet')]:
-        st.write(('● ' if not ml.missing(key) else '○ ') + name)
-    st.caption('● File tersedia · ○ Belum diekspor')
-    if st.button('Refresh model cache'):
-        st.cache_resource.clear()
-        st.rerun()
-    st.divider()
-    st.caption('Academic demonstration · Module 6')
+PAGES = ['Overview', 'Image classification', 'Text classification', 'Tabular classification']
+NAV_LABELS = {'Overview':'Overview', 'Image classification':'Image', 'Text classification':'Text', 'Tabular classification':'Tabular'}
+with st.container(key='topnav'):
+    brand_col, nav_col = st.columns([1, 2], gap='small', vertical_alignment='center')
+    with brand_col:
+        st.markdown('<div class="brand"><div class="brandmark">M/</div><div class="brandname">ML Studio<small>INFORMATICS LAB · UMM</small></div></div>', unsafe_allow_html=True)
+    with nav_col:
+        page = st.radio('Navigasi halaman', PAGES, format_func=NAV_LABELS.get, horizontal=True, label_visibility='collapsed', key='studio_page')
+st.markdown('<div class="page-meta"><span>Machine Learning / Modul 05–06</span><span>Praktikum Informatika</span></div>', unsafe_allow_html=True)
 
 if page == 'Overview':
-    hero('00 / Overview','Machine learning in motion.','Satu ruang kerja untuk menguji tiga model transfer learning dari Modul 5. Dari input mentah hingga prediksi, dalam satu antarmuka.')
-    st.markdown('<div class="section-label">01 / THE MODEL LIBRARY</div>', unsafe_allow_html=True)
-    st.subheader('Explore the models')
+    hero('Modul 05–06 / Overview','Transfer learning & model deployment','Dashboard praktikum Machine Learning: integrasi ResNet101, BERT, dan TabNet hasil Assignment Modul 5 ke aplikasi web Modul 6.')
+    st.markdown('<div class="section-label">01 / ASSIGNMENT MODUL 5</div>', unsafe_allow_html=True)
+    st.subheader('Model klasifikasi')
     cols = st.columns(3, gap='medium')
-    entries = [('01','Computer vision','ResNet101 · Batu, gunting, kertas','image','Image classification'),('02','Natural language','BERT · Sentimen ulasan produk','text','Text classification'),('03','Structured data','TabNet · Kategori pendapatan','tabular','Tabular classification')]
+    entries = [('01','ResNet101','Image classification · Batu, gunting, kertas','image','Image classification'),('02','BERT','Text classification · Sentimen ulasan produk','text','Text classification'),('03','TabNet','Tabular classification · Kategori pendapatan','tabular','Tabular classification')]
     for col,(num,name,desc,key,destination) in zip(cols,entries):
         with col:
             ok = not ml.missing(key)
             state = 'File model tersedia' if ok else 'Menunggu ekspor model'
             status_class = 'yes' if ok else ''
             st.markdown(f'<div class="tile ms-in"><div class="index"><span>MODEL / {num}</span><span>↗</span></div><div class="art">{model_art(key)}</div><h3>{name}</h3><p>{desc}</p><span class="status {status_class}">{state}</span></div>', unsafe_allow_html=True)
-            st.button('Open workspace →', key='open_'+key, on_click=go, args=(destination,), use_container_width=True)
-    st.markdown('<div class="section-label">02 / FROM DATA TO PREDICTION</div>', unsafe_allow_html=True)
+            st.button('Buka assignment →', key='open_'+key, on_click=go, args=(destination,), use_container_width=True)
+    st.markdown('<div class="section-label">02 / MODUL 6 · WEB MODEL DEPLOYMENT</div>', unsafe_allow_html=True)
     st.subheader('Deployment workflow')
     st.markdown('<div class="workflow"><div><small>01 /</small><b>Input</b><span>Gambar, teks, atau tabel</span></div><div><small>02 /</small><b>Preprocess</b><span>Format sesuai training</span></div><div><small>03 /</small><b>Inference</b><span>Bobot model terlatih</span></div><div><small>04 /</small><b>Prediction</b><span>Kelas dan probabilitas</span></div></div>', unsafe_allow_html=True)
     st.caption('Prediksi tidak disimulasikan. Artefak model terlatih diperlukan untuk menjalankan inference. Extra model Iris / Flask tersedia sebagai aplikasi terpisah di folder extra_model.')
 
 elif page == 'Image classification':
-    hero('01 / Computer vision','Rock. Paper. Scissors.','ResNet101 dengan backbone ImageNet yang dibekukan dan classifier tiga kelas hasil training Modul 5.')
+    hero('01 / Assignment 1 · ResNet101','Rock. Paper. Scissors.','ResNet101 dengan backbone ImageNet yang dibekukan dan classifier tiga kelas hasil training Modul 5.')
     available = ready('image')
     if available:
         meta = ml.metadata('image'); model_metrics(meta)
@@ -131,7 +125,7 @@ elif page == 'Image classification':
         st.divider(); st.caption('RGB · Resize 224 × 224 · ResNet preprocessing · Augmentasi nonaktif saat inference.')
 
 elif page == 'Text classification':
-    hero('02 / Natural language','Understand sentiment.','BERT-base-uncased hasil full fine-tuning untuk tiga kelas sentimen ulasan berbahasa Inggris.')
+    hero('02 / Assignment 2 · BERT','Sentiment classification.','BERT-base-uncased hasil full fine-tuning untuk tiga kelas sentimen ulasan berbahasa Inggris.')
     available=ready('text')
     if available:
         meta=ml.metadata('text'); model_metrics(meta)
@@ -151,7 +145,7 @@ elif page == 'Text classification':
         st.divider(); st.caption('Normalisasi whitespace · Lowercase · Tokenizer asli · Maksimum 128 token.')
 
 else:
-    hero('03 / Structured data','Income classification.','TabNet dengan self-supervised pre-training dan supervised fine-tuning, dibandingkan dengan model from scratch.')
+    hero('03 / Assignment 3 · TabNet','Income classification.','TabNet dengan self-supervised pre-training dan supervised fine-tuning, dibandingkan dengan model from scratch.')
     available=ready('tabular')
     st.caption('Demonstrasi akademik menggunakan data sintetis atau contoh anonim, bukan alat pengambilan keputusan ekonomi atau pekerjaan.')
     if available:
@@ -183,4 +177,13 @@ else:
         st.caption('Form akan dibuat dari skema fitur yang diekspor dari data training, bukan berdasarkan tebakan.')
 
 st.divider()
-st.caption('ML Studio / 2026 · Machine Learning Praktikum · Modul 6')
+with st.expander('Status model & konfigurasi'):
+    status_cols = st.columns(3)
+    for col, (key, name) in zip(status_cols, [('image','ResNet101'), ('text','BERT'), ('tabular','TabNet')]):
+        with col:
+            st.write(name)
+            st.caption('File tersedia' if not ml.missing(key) else 'Belum diekspor')
+    if st.button('Muat ulang model', key='reload_models'):
+        st.cache_resource.clear()
+        st.rerun()
+st.caption('ML Studio · Praktikum Machine Learning · Informatika UMM · Modul 5 & 6')
