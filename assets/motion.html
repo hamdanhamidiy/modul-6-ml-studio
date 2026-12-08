@@ -1,0 +1,55 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#171b2b;color:#f7f8ff;font-family:system-ui,sans-serif}.scene{height:100vh;position:relative;overflow:hidden;border-radius:14px;background:#171b2b}canvas,video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}video{display:none;pointer-events:none}.hud{position:absolute;inset:15px 17px auto;display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none;font:10px ui-monospace,monospace;letter-spacing:.08em;color:#c9d1f4}.foot{top:auto;bottom:15px}.tag{background:#242c49;border:1px solid #414e78;padding:5px 8px;border-radius:5px}.ctrl{pointer-events:auto;background:#25304c;color:#fff;border:1px solid #4c5a81;border-radius:6px;padding:7px 10px;cursor:pointer;font:10px ui-monospace,monospace}.ctrl:focus-visible{outline:2px solid #b0c5ff;outline-offset:3px}.progress{height:2px;position:absolute;bottom:0;left:0;right:0;background:#343d60}.progress i{height:100%;display:block;background:#91aaff;transform:scaleX(0);transform-origin:left}
+</style></head><body><div class="scene" id="scene"><canvas id="canvas" aria-label="Ilustrasi animasi representasi fitur dan inferensi, bukan hasil prediksi"></canvas><video id="video" muted autoplay playsinline aria-hidden="true"></video><div class="hud"><span>ML / REPRESENTATION LAB</span><span class="tag" id="mode"></span></div><div class="hud foot"><span>PROCEDURAL MOTION / 01</span><button class="ctrl" id="toggle" aria-pressed="false">PAUSE</button></div><div class="progress"><i id="progress"></i></div></div><script>
+const mode=__MODE__, scene=document.getElementById('scene'), canvas=document.getElementById('canvas'), ctx=canvas.getContext('2d'), video=document.getElementById('video');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('mode').textContent=({overview:'MULTIMODAL',image:'VISION / CNN',text:'LANGUAGE / BERT',tabular:'DATA / TABNET'})[mode]||'MULTIMODAL';
+let w=1,h=1,dpr=1,t=0,last=0,paused=reduced,visible=true,raf=0,px=0,py=0,tx=0,ty=0;
+const btn=document.getElementById('toggle'), prog=document.getElementById('progress');
+function sync(){btn.textContent=paused?'PLAY':'PAUSE';btn.setAttribute('aria-pressed',String(paused));}
+function resize(){const r=scene.getBoundingClientRect();w=Math.max(1,r.width);h=Math.max(1,r.height);dpr=Math.min(devicePixelRatio||1,1.6);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);draw();}
+function line(x,y,X,Y,color,width=1){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.stroke();}
+function box(x,y,a,b,fill,stroke){ctx.fillStyle=fill;ctx.fillRect(x,y,a,b);if(stroke){ctx.strokeStyle=stroke;ctx.strokeRect(x+.5,y+.5,a-1,b-1);}}
+function txt(s,x,y,color='#cbd5fd',size=10,align='left'){ctx.font=size+'px ui-monospace, monospace';ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(s,x,y);}
+function dot(x,y,r,color){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();}
+function draw(){
+ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);ctx.fillStyle='#171b2b';ctx.fillRect(0,0,w,h);
+const step=28;for(let x=0;x<w;x+=step)line(x,0,x,h,'#ffffff08');for(let y=0;y<h;y+=step)line(0,y,w,y,'#ffffff08');
+const s=Math.min(w/500,h/300);ctx.save();ctx.translate(w/2+px*9,h/2+py*7);ctx.scale(s,s);
+const col='#8ca5ff',white='#e9eeff',soft='#435680',a=t*.65;
+if(mode==='overview'){
+const pts=[[-145,-62],[-145,0],[-145,62],[-52,-75],[-52,-25],[-52,25],[-52,75],[55,-47],[55,0],[55,47],[151,0]];
+for(let i=0;i<3;i++)for(let j=3;j<7;j++)line(...pts[i],...pts[j],'#647bb24d');
+for(let i=3;i<7;i++)for(let j=7;j<10;j++)line(...pts[i],...pts[j],'#647bb24d');
+for(let i=7;i<10;i++)line(...pts[i],...pts[10],'#647bb270');
+for(let i=0;i<pts.length;i++){const [x,y]=pts[i];const pulse=.5+.5*Math.sin(a*2-i*.7);dot(x,y,i===10?15:6+i%3*2,'#263658');dot(x,y,3+pulse*3,i===10?white:col);}
+for(let i=0;i<3;i++){let u=(t*.34+i*.3)%1;dot(-145+93*u,pts[i][1]+(pts[3+i][1]-pts[i][1])*u,3,white);}
+['IMG','TXT','TAB'].forEach((v,i)=>txt(v,-164,pts[i][1]+4,'#abb9e9',10,'right'));
+txt('FEATURES',-52,100,col,10,'center');txt('ENCODER',55,100,col,10,'center');txt('OUTPUT',151,32,white,10,'center');
+}else if(mode==='image'){
+const n=7,cell=16;for(let y=0;y<n;y++)for(let x=0;x<n;x++){const v=(Math.sin(x*.7+y*.8+a)+1)/2;box(-190+x*cell,-56+y*cell,cell-2,cell-2,'rgba(125,153,255,'+(.12+v*.65)+')');}
+for(let z=0;z<3;z++){let off=z*14;for(let y=0;y<5;y++)for(let x=0;x<5;x++){const v=(Math.cos(x+y+a+z)+1)/2;box(-17+x*14+off,-39+y*14-off,12,12,'rgba(117,150,255,'+(.12+v*.55)+')','#526bba');}}
+line(-69,0,-32,0,soft);line(98,0,120,0,soft);for(let i=0;i<3;i++){box(132,-36+i*36,57,25,'#243152','#5067a1');txt(['PAPER','ROCK','SCISSOR'][i],160,-20+i*36,white,8,'center');}txt('PIXELS',-135,85,col,10,'center');txt('FEATURE MAPS',24,85,col,10,'center');
+}else if(mode==='text'){
+const tokens=['THIS','PRODUCT','IS','NOT','BAD'];const xx=tokens.map((_,i)=>-176+i*88);
+for(let i=0;i<tokens.length;i++){box(xx[i]-34,-65,68,30,'#263455','#53699f');txt(tokens[i],xx[i],-46,white,10,'center');}
+for(let i=0;i<5;i++)for(let j=0;j<5;j++){let strength=.13+.18*(1+Math.sin(i+j+a));ctx.beginPath();ctx.moveTo(xx[i],-33);ctx.bezierCurveTo(xx[i],5,xx[j],4,xx[j],34);ctx.strokeStyle='rgba(140,165,255,'+strength+')';ctx.stroke();}
+for(let i=0;i<5;i++)dot(xx[i],38,5,col);box(-94,64,188,30,'#233252','#6077b5');txt('SENTIMENT HEAD',0,83,white,10,'center');
+}else{
+for(let y=0;y<5;y++)for(let x=0;x<5;x++){let selected=(x+y+Math.floor(t*.7))%4===0;box(-190+x*22,-63+y*22,20,20,selected?'#8ca5ff':'#2a3759','#3d4f7c');}
+for(let j=0;j<3;j++){box(-37,-66+j*46,86,34,'#263455','#526aa9');txt('STEP 0'+(j+1),6,-45+j*46,white,10,'center');line(-77,-10,-37,-49+j*46,'#6b86bf');line(49,-49+j*46,108,0,'#6b86bf');}
+box(108,-22,92,44,'#344b87','#8ca5ff');txt('CLASSIFIER',154,4,white,9,'center');txt('INPUT FEATURES',-135,77,col,10,'center');
+}
+ctx.restore();prog.style.transform='scaleX('+((t%8)/8)+')';
+}
+function frame(now){raf=0;if(paused||!visible)return;if(last)t+=Math.min((now-last)/1000,.05);last=now;px+=(tx-px)*.08;py+=(ty-py)*.08;draw();raf=requestAnimationFrame(frame);}
+function start(){if(!raf&&!paused&&visible){last=0;raf=requestAnimationFrame(frame);}}
+scene.addEventListener('pointermove',e=>{if(reduced||e.pointerType==='touch')return;const r=scene.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;});scene.addEventListener('pointerleave',()=>{tx=ty=0});
+btn.addEventListener('click',()=>{paused=!paused;sync();if(paused){cancelAnimationFrame(raf);raf=0;draw();}else start();});
+new ResizeObserver(resize).observe(scene);new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)start();else{cancelAnimationFrame(raf);raf=0;}},{threshold:0.05}).observe(scene);
+document.addEventListener('visibilitychange',()=>{visible=!document.hidden;if(visible)start();else{cancelAnimationFrame(raf);raf=0;}});
+resize();sync();start();
+// Play the locally rendered motion as a muted live video where canvas capture is supported.
+if(!reduced&&canvas.captureStream){try{video.srcObject=canvas.captureStream(30);video.play().then(()=>{video.style.display='block';}).catch(()=>{});}catch(_){}}
+window.addEventListener('pagehide',()=>{cancelAnimationFrame(raf);if(video.srcObject)video.srcObject.getTracks().forEach(x=>x.stop());});
+</script></body></html>

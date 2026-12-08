@@ -1,0 +1,3 @@
+# ML Studio / Motion edition
+
+Inter Tight, Instrument Serif and JetBrains Mono; neutral surfaces and cobalt accent. Inspired by the public Premotio / Slsh design descriptions and the existing ML-194-203 design system. Model-specific original vector illustrations and procedural canvas motion; muted canvas-captured live video where supported, with native canvas fallback. Motion has pause/play, offscreen suspension and reduced-motion support. Desktop cursor halo and scroll progress are progressive enhancements; sandboxed iframes may prevent access to the parent document, so normal cursor and scrolling remain available. No prerecorded MP4 or dataset screenshots are included. Inference and artifact requirements are unchanged.

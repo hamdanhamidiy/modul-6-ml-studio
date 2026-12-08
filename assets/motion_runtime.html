@@ -1,0 +1,14 @@
+<!doctype html><html><body><script>
+(()=>{try{const p=window.parent,d=p.document;if(!d.body)return;if(p.__mlStudioMotionCleanup)p.__mlStudioMotionCleanup();
+const c=new p.AbortController(),sig={signal:c.signal,passive:true},bar=d.createElement('div'),ring=d.createElement('div');
+bar.id='ms-progress';ring.id='ms-cursor';ring.setAttribute('aria-hidden','true');bar.setAttribute('aria-hidden','true');d.body.append(bar,ring);
+let x=0,y=0,rx=0,ry=0,raf=0,shown=false;
+const reduced=p.matchMedia('(prefers-reduced-motion: reduce)').matches, fine=p.matchMedia('(pointer:fine)').matches;
+function tick(){raf=0;if(!shown)return;rx+=(x-rx)*.2;ry+=(y-ry)*.2;ring.style.transform='translate3d('+rx+'px,'+ry+'px,0) translate(-50%,-50%)';if(Math.abs(x-rx)+Math.abs(y-ry)>.2)raf=p.requestAnimationFrame(tick);}
+function hide(){shown=false;ring.style.opacity=0;if(raf){p.cancelAnimationFrame(raf);raf=0;}}
+if(fine&&!reduced){d.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||e.target.closest('input,textarea,select,iframe,[contenteditable], [data-testid="stDataFrame"]')){hide();return;}x=e.clientX;y=e.clientY;if(!shown){rx=x;ry=y;}shown=true;ring.style.opacity=1;ring.classList.toggle('active',!!e.target.closest('button,a,.tile,label'));if(!raf)raf=p.requestAnimationFrame(tick);},sig);d.addEventListener('pointerout',e=>{if(!e.relatedTarget)hide();},sig);p.addEventListener('blur',hide,sig);}
+function progress(e){const sc=e&&e.target&&e.target.scrollHeight>e.target.clientHeight?e.target:d.querySelector('[data-testid="stMain"]');const root=sc&&sc.scrollHeight>sc.clientHeight?sc:d.scrollingElement;const max=Math.max(1,root.scrollHeight-root.clientHeight);bar.style.transform='scaleX('+Math.min(1,Math.max(0,root.scrollTop/max))+')';}
+d.addEventListener('scroll',progress,{capture:true,passive:true,signal:c.signal});p.addEventListener('resize',progress,sig);progress();
+p.__mlStudioMotionCleanup=()=>{c.abort();hide();bar.remove();ring.remove();};window.addEventListener('pagehide',()=>{c.abort();hide();bar.remove();ring.remove();});
+}catch(_){/* Native cursor and normal scrolling remain usable in sandboxed embeds. */}})();
+</script></body></html>

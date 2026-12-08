@@ -2,30 +2,14 @@ import streamlit as st
 import pandas as pd
 from PIL import Image, UnidentifiedImageError
 import inference as ml
+from pathlib import Path
+import json
+import streamlit.components.v1 as components
 
 st.set_page_config(page_title='ML Studio | Modul 06', layout='wide', initial_sidebar_state='expanded')
-st.markdown('''<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
-html, body, [class*="css"], .stApp {font-family: 'DM Sans', system-ui, sans-serif;}
-.stApp {background:#f7f8fa;color:#172335;}
-.block-container {max-width:1120px;padding-top:3rem;padding-bottom:4rem;}
-[data-testid="stSidebar"] {background:#edf0f5;border-right:1px solid #dce2eb;}
-[data-testid="stSidebar"] .stRadio label {padding:.25rem 0;}
-.kicker {font-size:.73rem;font-weight:700;letter-spacing:.14em;color:#526782;text-transform:uppercase;margin-bottom:1rem;}
-.hero {padding:2rem 0 1.6rem;border-bottom:1px solid #dce2eb;margin-bottom:1.6rem;}
-.hero h1 {font-size:clamp(2rem,5vw,3.6rem);line-height:1.04;letter-spacing:-.055em;color:#172335;margin:0 0 .85rem;}
-.hero p {max-width:720px;color:#536377;line-height:1.6;margin:0;font-size:1rem;}
-.tile {min-height:145px;border-top:2px solid #2457a7;padding:1rem 0;}
-.tile .index {font-size:.78rem;color:#65768d;letter-spacing:.1em;}
-.tile h3 {font-size:1.35rem;margin:.5rem 0;letter-spacing:-.035em;color:#172335;}
-.tile p {font-size:.9rem;color:#536377;line-height:1.5;}
-[data-testid="stMetric"] {border-top:1px solid #dce2eb;padding:1rem 0;}
-[data-testid="stMetricValue"] {font-size:2rem;letter-spacing:-.05em;}
-[data-testid="stButton"] button,[data-testid="stFormSubmitButton"] button {border-radius:6px;font-weight:600;}
-[data-testid="stFileUploaderDropzone"] {border:1px dashed #aab9cb;border-radius:8px;background:#fff;}
-.stProgress > div > div > div > div {background:#2457a7;}
-footer {visibility:hidden;}
-</style>''', unsafe_allow_html=True)
+ASSETS = Path(__file__).parent / 'assets'
+st.markdown('<style>' + (ASSETS / 'studio.css').read_text(encoding='utf-8') + '</style>', unsafe_allow_html=True)
+components.html((ASSETS / 'motion_runtime.html').read_text(encoding='utf-8'), height=0, scrolling=False)
 
 @st.cache_resource(show_spinner=False)
 def image_model():
@@ -40,7 +24,24 @@ def tabular_model():
     return ml.load_tabular()
 
 def hero(index, title, desc):
-    st.markdown(f'<div class="hero"><div class="kicker">ML Studio / {index}</div><h1>{title}</h1><p>{desc}</p></div>', unsafe_allow_html=True)
+    mode = {'00':'overview', '01':'image', '02':'text', '03':'tabular'}[index[:2]]
+    headings = {'overview':'Machine learning.<br><em>In motion.</em>', 'image':'See the pattern.<br><em>Classify it.</em>', 'text':'Read between<br><em>the lines.</em>', 'tabular':'Find the signal.<br><em>In the data.</em>'}
+    st.markdown('<div class="mast"><strong>ML STUDIO / MODULE 06</strong><span>INFORMATICS LAB · UMM / 2026</span></div>', unsafe_allow_html=True)
+    left, right = st.columns([1.05, 1], gap='large')
+    with left:
+        st.markdown(f'<div class="hero ms-in"><div class="kicker">{index}</div><h1>{headings[mode]}</h1><p>{desc}</p><div class="herofoot">TRANSFER LEARNING / WEB DEPLOYMENT</div></div>', unsafe_allow_html=True)
+    with right:
+        components.html((ASSETS / 'motion.html').read_text(encoding='utf-8').replace('__MODE__', json.dumps(mode)), height=306, scrolling=False)
+
+def model_art(kind):
+    if kind == 'image':
+        return '<svg viewBox="0 0 240 100" aria-hidden="true"><g fill="none" stroke="#2447de" stroke-width="1.2"><rect x="42" y="17" width="66" height="66" rx="5"/><rect x="84" y="24" width="66" height="56" rx="5"/><rect x="128" y="32" width="66" height="42" rx="5"/></g><g fill="#2447de" opacity=".65">' + ''.join(f'<rect x="{50+x*12}" y="{25+y*12}" width="9" height="9" opacity="{.25+((x+y)%4)*.2}"/>' for x in range(4) for y in range(4)) + '</g></svg>'
+    if kind == 'text':
+        return '<svg viewBox="0 0 240 100" aria-hidden="true"><g fill="#2447de" opacity=".14"><rect x="22" y="18" width="42" height="18" rx="3"/><rect x="72" y="18" width="42" height="18" rx="3"/><rect x="122" y="18" width="42" height="18" rx="3"/><rect x="172" y="18" width="42" height="18" rx="3"/></g><g stroke="#2447de" opacity=".65" fill="none"><path d="M43 36Q43 65 93 75M93 36Q93 65 193 75M143 36Q143 65 43 75M193 36Q193 65 143 75"/></g><g fill="#2447de">'+''.join(f'<circle cx="{43+i*50}" cy="75" r="4"/>' for i in range(4))+'</g></svg>'
+    return '<svg viewBox="0 0 240 100" aria-hidden="true"><g fill="#2447de">'+''.join(f'<rect x="{24+x*15}" y="{19+y*15}" width="12" height="12" rx="2" opacity="{.18+((x+y)%4)*.2}"/>' for x in range(4) for y in range(4))+'</g><g fill="none" stroke="#2447de" opacity=".7"><path d="M86 50H112L132 25M112 50L132 50M112 50L132 75"/><rect x="132" y="18" width="60" height="14" rx="3"/><rect x="132" y="43" width="60" height="14" rx="3"/><rect x="132" y="68" width="60" height="14" rx="3"/></g></svg>'
+
+def go(page):
+    st.session_state['studio_page'] = page
 
 def ready(kind):
     missing = ml.missing(kind)
@@ -68,10 +69,9 @@ def result(probs, title='Hasil prediksi'):
         st.progress(float(min(max(v,0),1)))
 
 with st.sidebar:
-    st.markdown('<div class="kicker">Informatics Laboratory</div>', unsafe_allow_html=True)
-    st.title('ML Studio')
-    st.caption('UMM · Machine Learning / 06')
-    page = st.radio('WORKSPACE', ['Overview','Image classification','Text classification','Tabular classification'], label_visibility='collapsed')
+    st.markdown('<div class="brand"><div class="brandmark">M/</div><div class="brandname">ML Studio<small>INFORMATICS LAB / 06</small></div></div>', unsafe_allow_html=True)
+    st.caption('Universitas Muhammadiyah Malang')
+    page = st.radio('WORKSPACE', ['Overview','Image classification','Text classification','Tabular classification'], label_visibility='collapsed', key='studio_page')
     st.divider()
     st.caption('MODEL AVAILABILITY')
     for key,name in [('image','ResNet101'),('text','BERT'),('tabular','TabNet')]:
@@ -84,18 +84,22 @@ with st.sidebar:
     st.caption('Academic demonstration · Module 6')
 
 if page == 'Overview':
-    hero('00 / Overview','Models, ready for use.','Satu ruang kerja untuk menguji tiga model transfer learning dari Modul 5 dengan input baru melalui web.')
-    cols = st.columns(3)
-    for col,(num,name,desc,key) in zip(cols,[('01','Image','ResNet101 · Batu, gunting, kertas','image'),('02','Text','BERT · Sentimen ulasan produk','text'),('03','Tabular','TabNet · Kategori pendapatan','tabular')]):
+    hero('00 / Overview','Machine learning in motion.','Satu ruang kerja untuk menguji tiga model transfer learning dari Modul 5. Dari input mentah hingga prediksi, dalam satu antarmuka.')
+    st.markdown('<div class="section-label">01 / THE MODEL LIBRARY</div>', unsafe_allow_html=True)
+    st.subheader('Explore the models')
+    cols = st.columns(3, gap='medium')
+    entries = [('01','Computer vision','ResNet101 · Batu, gunting, kertas','image','Image classification'),('02','Natural language','BERT · Sentimen ulasan produk','text','Text classification'),('03','Structured data','TabNet · Kategori pendapatan','tabular','Tabular classification')]
+    for col,(num,name,desc,key,destination) in zip(cols,entries):
         with col:
-            st.markdown(f'<div class="tile"><div class="index">MODEL / {num}</div><h3>{name}</h3><p>{desc}</p></div>',unsafe_allow_html=True)
-            st.caption('File model tersedia' if not ml.missing(key) else 'Menunggu ekspor model')
-    st.divider()
+            ok = not ml.missing(key)
+            state = 'File model tersedia' if ok else 'Menunggu ekspor model'
+            status_class = 'yes' if ok else ''
+            st.markdown(f'<div class="tile ms-in"><div class="index"><span>MODEL / {num}</span><span>↗</span></div><div class="art">{model_art(key)}</div><h3>{name}</h3><p>{desc}</p><span class="status {status_class}">{state}</span></div>', unsafe_allow_html=True)
+            st.button('Open workspace →', key='open_'+key, on_click=go, args=(destination,), use_container_width=True)
+    st.markdown('<div class="section-label">02 / FROM DATA TO PREDICTION</div>', unsafe_allow_html=True)
     st.subheader('Deployment workflow')
-    for col,(n,label) in zip(st.columns(4),[('01','Input'),('02','Preprocessing'),('03','Inference'),('04','Prediction')]):
-        col.markdown(f'**{n} — {label}**')
-    st.info('Pilih model melalui sidebar. Aplikasi tidak menampilkan prediksi simulasi; prediksi hanya tersedia jika artefak model terlatih telah dimuat.')
-    st.caption('Extra model: contoh Flask / Iris tersedia sebagai aplikasi terpisah di folder extra_model.')
+    st.markdown('<div class="workflow"><div><small>01 /</small><b>Input</b><span>Gambar, teks, atau tabel</span></div><div><small>02 /</small><b>Preprocess</b><span>Format sesuai training</span></div><div><small>03 /</small><b>Inference</b><span>Bobot model terlatih</span></div><div><small>04 /</small><b>Prediction</b><span>Kelas dan probabilitas</span></div></div>', unsafe_allow_html=True)
+    st.caption('Prediksi tidak disimulasikan. Artefak model terlatih diperlukan untuk menjalankan inference. Extra model Iris / Flask tersedia sebagai aplikasi terpisah di folder extra_model.')
 
 elif page == 'Image classification':
     hero('01 / Computer vision','Rock. Paper. Scissors.','ResNet101 dengan backbone ImageNet yang dibekukan dan classifier tiga kelas hasil training Modul 5.')
