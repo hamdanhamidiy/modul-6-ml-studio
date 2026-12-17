@@ -13,3 +13,14 @@ models/*
 *.pkl
 *.joblib
 extra_model/*.zip
+
+# Model artifacts staged by prepare_models_from_drive.py (Git LFS handles large files)
+!models/image.json
+!models/text.json
+!models/tabular.json
+!models/resnet101.keras
+!models/tabnet_model.zip
+!models/tabnet_scratch.zip
+!models/preprocessor.pkl
+!models/bert_model/
+!models/bert_model/**
