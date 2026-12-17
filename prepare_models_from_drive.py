@@ -91,7 +91,15 @@ def prepare_tabular():
         copy(src / "tabnet_scratch.zip", DEST / "tabnet_scratch.zip")
     copy(src / "preprocessor.joblib", DEST / "preprocessor.pkl")
     cfg = read_json(src / "config.json")
-    prep = joblib.load(DEST / "preprocessor.pkl")
+    try:
+        prep = joblib.load(DEST / "preprocessor.pkl")
+    except (KeyboardInterrupt, Exception) as exc:
+        raise RuntimeError(
+            "Gagal memuat preprocessor TabNet. Pastikan instalasi dependensi sudah selesai, "
+            "restart runtime Colab bila diminta, lalu jalankan ulang script. "
+            "Gunakan versi Python/scikit-learn yang kompatibel dengan saat ekspor; "
+            "jangan train ulang model hanya karena masalah joblib."
+        ) from exc
     columns = cfg["input_columns"]
     numeric = set(cfg["numeric_columns"])
     category_options = {}
