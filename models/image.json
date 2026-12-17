@@ -1,0 +1,14 @@
+{
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "test_size": 378,
+  "classes": [
+    "paper",
+    "rock",
+    "scissors"
+  ],
+  "image_size": [
+    224,
+    224
+  ]
+}

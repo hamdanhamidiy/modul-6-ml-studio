@@ -1,0 +1,11 @@
+{
+  "accuracy": 0.8656488549618321,
+  "macro_f1": 0.8085162574003636,
+  "test_size": 1965,
+  "classes": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "max_length": 128
+}

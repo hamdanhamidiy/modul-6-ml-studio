@@ -1,0 +1,202 @@
+{
+  "fields": [
+    {
+      "name": "age",
+      "kind": "number",
+      "integer": true,
+      "min": 0,
+      "max": 100,
+      "default": 35
+    },
+    {
+      "name": "workclass",
+      "kind": "category",
+      "options": [
+        "Federal-gov",
+        "Local-gov",
+        "Never-worked",
+        "Private",
+        "Self-emp-inc",
+        "Self-emp-not-inc",
+        "State-gov",
+        "Without-pay"
+      ],
+      "default": "Federal-gov"
+    },
+    {
+      "name": "fnlwgt",
+      "kind": "number",
+      "integer": true,
+      "min": 0,
+      "max": 2000000,
+      "default": 180000
+    },
+    {
+      "name": "education",
+      "kind": "category",
+      "options": [
+        "10th",
+        "11th",
+        "12th",
+        "1st-4th",
+        "5th-6th",
+        "7th-8th",
+        "9th",
+        "Assoc-acdm",
+        "Assoc-voc",
+        "Bachelors",
+        "Doctorate",
+        "HS-grad",
+        "Masters",
+        "Preschool",
+        "Prof-school",
+        "Some-college"
+      ],
+      "default": "10th"
+    },
+    {
+      "name": "educational-num",
+      "kind": "number",
+      "integer": true,
+      "min": 0,
+      "max": 20,
+      "default": 10
+    },
+    {
+      "name": "marital-status",
+      "kind": "category",
+      "options": [
+        "Divorced",
+        "Married-AF-spouse",
+        "Married-civ-spouse",
+        "Married-spouse-absent",
+        "Never-married",
+        "Separated",
+        "Widowed"
+      ],
+      "default": "Divorced"
+    },
+    {
+      "name": "occupation",
+      "kind": "category",
+      "options": [
+        "Adm-clerical",
+        "Armed-Forces",
+        "Craft-repair",
+        "Exec-managerial",
+        "Farming-fishing",
+        "Handlers-cleaners",
+        "Machine-op-inspct",
+        "Other-service",
+        "Priv-house-serv",
+        "Prof-specialty",
+        "Protective-serv",
+        "Sales",
+        "Tech-support",
+        "Transport-moving"
+      ],
+      "default": "Adm-clerical"
+    },
+    {
+      "name": "relationship",
+      "kind": "category",
+      "options": [
+        "Husband",
+        "Not-in-family",
+        "Other-relative",
+        "Own-child",
+        "Unmarried",
+        "Wife"
+      ],
+      "default": "Husband"
+    },
+    {
+      "name": "capital-gain",
+      "kind": "number",
+      "integer": true,
+      "min": 0,
+      "max": 100000,
+      "default": 0
+    },
+    {
+      "name": "capital-loss",
+      "kind": "number",
+      "integer": true,
+      "min": 0,
+      "max": 10000,
+      "default": 0
+    },
+    {
+      "name": "hours-per-week",
+      "kind": "number",
+      "integer": true,
+      "min": 0,
+      "max": 100,
+      "default": 40
+    },
+    {
+      "name": "native-country",
+      "kind": "category",
+      "options": [
+        "Cambodia",
+        "Canada",
+        "China",
+        "Columbia",
+        "Cuba",
+        "Dominican-Republic",
+        "Ecuador",
+        "El-Salvador",
+        "England",
+        "France",
+        "Germany",
+        "Greece",
+        "Guatemala",
+        "Haiti",
+        "Holand-Netherlands",
+        "Honduras",
+        "Hong",
+        "Hungary",
+        "India",
+        "Iran",
+        "Ireland",
+        "Italy",
+        "Jamaica",
+        "Japan",
+        "Laos",
+        "Mexico",
+        "Nicaragua",
+        "Outlying-US(Guam-USVI-etc)",
+        "Peru",
+        "Philippines",
+        "Poland",
+        "Portugal",
+        "Puerto-Rico",
+        "Scotland",
+        "South",
+        "Taiwan",
+        "Thailand",
+        "Trinadad&Tobago",
+        "United-States",
+        "Vietnam",
+        "Yugoslavia"
+      ],
+      "default": "Cambodia"
+    }
+  ],
+  "metrics": [
+    {
+      "model": "Transfer Learning",
+      "accuracy": 0.8217430914060128,
+      "macro_f1": 0.7805294793540065,
+      "weighted_f1": 0.8301186677865886
+    },
+    {
+      "model": "From Scratch",
+      "accuracy": 0.8115699969632554,
+      "macro_f1": 0.7708248565690118,
+      "weighted_f1": 0.8212097366964273
+    }
+  ],
+  "test_size": 0,
+  "encoded_features": 98
+}
