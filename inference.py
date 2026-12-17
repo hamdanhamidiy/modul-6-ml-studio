@@ -20,14 +20,25 @@ def metadata(kind):
 
 def load_image():
     import tensorflow as tf
-    return tf.keras.models.load_model(ROOT / 'resnet101.keras', compile=False)
+    @tf.keras.utils.register_keras_serializable(package='Modul6')
+    class ResNetPreprocess(tf.keras.layers.Layer):
+        def call(self, inputs):
+            return tf.keras.applications.resnet.preprocess_input(inputs)
+        def get_config(self):
+            return super().get_config()
+    return tf.keras.models.load_model(
+        ROOT / 'resnet101.keras',
+        custom_objects={'ResNetPreprocess': ResNetPreprocess, 'Modul6>ResNetPreprocess': ResNetPreprocess},
+        compile=False,
+    )
 
 def predict_image(model, image, meta):
     import tensorflow as tf
     from PIL import ImageOps
     rgb = np.asarray(ImageOps.exif_transpose(image).convert('RGB'), dtype=np.float32)
     x = tf.image.resize(rgb, meta['image_size'], method='bilinear')[None, ...]
-    x = tf.keras.applications.resnet.preprocess_input(x)
+    # Preprocessing sudah menjadi bagian layer model yang diekspor.
+    # Jangan memanggil preprocess_input lagi di sini.
     probs = model(x, training=False).numpy()[0]
     return dict(zip(meta['classes'], map(float, probs)))
 
