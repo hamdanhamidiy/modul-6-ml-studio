@@ -3,8 +3,13 @@ import math
 import joblib
 from flask import Flask, render_template, request
 
-app = Flask(__name__)
-path = Path(__file__).parent / 'iris_model.joblib'
+BASE_DIR = Path(__file__).resolve().parent
+app = Flask(
+    __name__,
+    template_folder=str(BASE_DIR / 'templates'),
+    static_folder=str(BASE_DIR / 'static'),
+)
+path = BASE_DIR / 'iris_model.joblib'
 artifact = joblib.load(path) if path.is_file() else None
 
 @app.route('/', methods=['GET','POST'])
