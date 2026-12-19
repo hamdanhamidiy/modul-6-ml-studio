@@ -13,7 +13,7 @@ REQUIRED = {
         'bert_model/model.safetensors',
         'bert_model/tokenizer_config.json',
     ],
-    'tabular': ['tabular.json', 'tabnet_model.zip', 'preprocessor.pkl'],
+    'tabular': ['tabular.json', 'tabnet_model.zip', 'tabnet_transform.json'],
 }
 LFS_HEADER = b'version https://git-lfs.github.com/spec/v1'
 
@@ -192,44 +192,38 @@ def predict_text(resources, review: str, meta: dict) -> dict[str, float]:
     return dict(zip(meta['classes'], map(float, scores)))
 
 
+def transform_profile(row, prep):
+    """Apply stored imputation, standardization and one-hot order without pickle."""
+    import pandas as pd
+    features = []
+    for i, key in enumerate(prep['numeric']):
+        value = row[key]
+        if pd.isna(value):
+            value = prep['medians'][i]
+        features.append((float(value) - prep['means'][i]) / prep['scales'][i])
+    for i, key in enumerate(prep['categorical']):
+        value = row[key]
+        if pd.isna(value):
+            value = prep['modes'][i]
+        features.extend(float(value == option) for option in prep['categories'][i])
+    return np.asarray([features], dtype=np.float32)
+
+
 def load_tabular():
-    try:
-        import joblib
-        from pytorch_tabnet.tab_model import TabNetClassifier
-        import sklearn.compose._column_transformer as _ct
-    except ImportError as exc:
-        raise RuntimeError(
-            'PyTorch TabNet / Joblib belum terpasang di environment ini. Jalankan `pip install -r requirements-full.txt`.'
-        ) from exc
-
-    # Compatibility shim: preprocessor.pkl exported on scikit-learn 1.6.x references
-    # `_RemainderColsList`, which was removed in scikit-learn 1.7+.
-    if not hasattr(_ct, '_RemainderColsList'):
-        class _RemainderColsList(list):
-            pass
-        _ct._RemainderColsList = _RemainderColsList
-
+    from pytorch_tabnet.tab_model import TabNetClassifier
+    prep = json.loads((ROOT / 'tabnet_transform.json').read_text(encoding='utf-8'))
     model = TabNetClassifier(device_name='cpu')
     model.load_model(str(ROOT / 'tabnet_model.zip'))
     baseline = None
     if (ROOT / 'tabnet_scratch.zip').is_file() and not is_lfs_pointer(ROOT / 'tabnet_scratch.zip'):
         baseline = TabNetClassifier(device_name='cpu')
         baseline.load_model(str(ROOT / 'tabnet_scratch.zip'))
-    import warnings
-    from sklearn.exceptions import InconsistentVersionWarning
-
-    with warnings.catch_warnings():
-        warnings.simplefilter('ignore', InconsistentVersionWarning)
-        prep = joblib.load(ROOT / 'preprocessor.pkl')
     return prep, model, baseline
 
 
 def predict_tabular(resources, row: dict, meta: dict):
-    import pandas as pd
-
     prep, model, baseline = resources
-    frame = pd.DataFrame([row], columns=[f['name'] for f in meta['fields']])
-    values = prep.transform(frame).astype(np.float32)
+    values = transform_profile(row, prep)
 
     def score(m):
         probs = m.predict_proba(values)[0]

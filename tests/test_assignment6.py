@@ -15,9 +15,8 @@ class AssignmentTests(unittest.TestCase):
 
     def test_tabular_transform(self):
         import inference as ml
-        import joblib
-        import pandas as pd
+        import json
         fields = ml.metadata('tabular')['fields']
         row = {f['name']: f['default'] for f in fields}
-        prep = joblib.load(ml.ROOT / 'preprocessor.pkl')
-        self.assertEqual(prep.transform(pd.DataFrame([row])).shape, (1,98))
+        prep = json.loads((ml.ROOT / 'tabnet_transform.json').read_text())
+        self.assertEqual(ml.transform_profile(row, prep).shape, (1,98))

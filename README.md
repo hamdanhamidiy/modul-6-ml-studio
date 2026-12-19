@@ -17,7 +17,7 @@ Gunakan Python 3.11 dengan Git LFS terpasang. Dari root repo jalankan
     python -m pip install -r requirements.txt
     python -m streamlit run app.py
 
-PDM juga dikonfigurasi untuk pdm install dan pdm run start. Gunakan scikit-learn 1.6.1 sesuai models/preprocessor.pkl. Di Streamlit Cloud gunakan main dan app.py. Jika mengganti versi paket, pastikan lingkungan aplikasi selesai dibangun ulang. Jumlah di navigasi memeriksa berkas. Lihat diagnostik untuk hasil percobaan terakhir di sesi aktif. Skor prediksi satu input berbeda dari akurasi data uji.
+PDM juga dikonfigurasi untuk pdm install dan pdm run start. Inferensi TabNet membaca models/tabnet_transform.json. Hanya untuk mengekspor ulang dari preprocessor.pkl tepercaya, jalankan python export_prep.py dengan scikit-learn 1.6.1. Di Streamlit Cloud gunakan main dan app.py. Jika mengganti versi paket, pastikan lingkungan aplikasi selesai dibangun ulang. Jumlah di navigasi memeriksa berkas. Lihat diagnostik untuk hasil percobaan terakhir di sesi aktif. Skor prediksi satu input berbeda dari akurasi data uji.
 
 ## Assignment tambahan · Flask
 
