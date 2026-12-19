@@ -1,0 +1,78 @@
+<svg viewBox="0 0 600 500" role="img" aria-label="Komposisi optik gestur tangan gunting untuk model ResNet101">
+  <defs>
+    <linearGradient id="ed-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E2ECFB"/>
+      <stop offset="55%" stop-color="#BFD7FB"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="ed-hand-main" x1="0.15" y1="0.05" x2="0.85" y2="0.95">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="48%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#090D16"/>
+    </linearGradient>
+    <linearGradient id="ed-hand-rim" x1="0" y1="0" x2="1" y2="0.8">
+      <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ed-hand-hi" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="ed-clip">
+      <rect width="600" height="500"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#ed-clip)">
+    <!-- Soft architectural light-to-cobalt surface -->
+    <rect width="600" height="500" fill="url(#ed-bg)"/>
+
+    <!-- Subtle optical blueprint rings behind subject -->
+    <g fill="none" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="1">
+      <circle cx="332" cy="264" r="142"/>
+      <circle cx="332" cy="264" r="204" stroke-dasharray="4 6"/>
+    </g>
+
+    <!-- Identia-style crisp polygonal white geometric segmentation lines -->
+    <g fill="none" stroke="#FFFFFF" stroke-width="3">
+      <path d="M238 0V192L122 500"/>
+      <path d="M238 192L388 232L518 0"/>
+      <path d="M388 232L468 386L600 296"/>
+      <path d="M468 386L524 500"/>
+    </g>
+
+    <!-- Sleek borderless tonal scissors hand silhouette (zero black cartoon outlines) -->
+    <g class="lab-hand">
+      <!-- Soft architectural shadow -->
+      <path d="M236 510L246 382C206 354 198 302 220 264C230 248 246 238 264 236L212 96C202 70 220 50 242 56C258 60 270 76 278 100L318 212L368 72C378 46 404 44 418 60C430 74 428 96 418 122L368 248C390 244 410 258 410 282C428 286 436 306 426 330L408 378C396 404 376 424 358 442L356 510Z"
+            fill="#1D4ED8" fill-opacity="0.18" transform="translate(14, 10)"/>
+
+      <!-- Primary tonal silhouette -->
+      <path d="M228 510L238 380C198 352 190 300 212 262C222 246 238 236 256 234L204 94C194 68 212 48 234 54C250 58 262 74 270 98L310 210L360 70C370 44 396 42 410 58C422 72 420 94 410 120L360 246C382 242 402 256 402 280C420 284 428 304 418 328L400 376C388 402 368 422 350 440L348 510Z"
+            fill="url(#ed-hand-main)"/>
+
+      <!-- Rim light planes for sculptural depth -->
+      <path d="M204 94C194 68 212 48 234 54C244 57 252 64 258 75L232 94L280 216L256 234Z"
+            fill="url(#ed-hand-rim)"/>
+      <path d="M360 70C370 44 396 42 410 58L382 96L334 218L310 210Z"
+            fill="url(#ed-hand-hi)"/>
+
+      <!-- Sculpted folded fingers & thumb tonal facets -->
+      <path d="M352 248C374 242 396 256 394 280L376 326C368 342 344 342 336 324C330 310 336 292 344 272Z"
+            fill="#1E293B" stroke="#60A5FA" stroke-opacity="0.32" stroke-width="1.2"/>
+      <path d="M388 280C410 278 424 296 416 320L398 358C390 372 368 370 364 352C360 338 370 320 378 302Z"
+            fill="#172554" stroke="#60A5FA" stroke-opacity="0.28" stroke-width="1.2"/>
+      <path d="M214 338C196 308 206 266 238 248C256 238 278 240 298 250L338 272C356 284 352 312 330 316C312 320 292 312 272 304C290 332 284 362 264 380"
+            fill="#1E293B" stroke="#93C5FD" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+
+    <!-- Ultra-crisp optical camera focus frame (subtle precision hairline) -->
+    <g class="lab-focus-brackets" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.92" fill="none">
+      <path d="M162 96V64H194"/>
+      <path d="M448 64H480V96"/>
+      <path d="M480 398V430H448"/>
+      <path d="M194 430H162V398"/>
+    </g>
+    <line class="lab-focus-scan" x1="184" y1="106" x2="458" y2="106" stroke="#FFFFFF" stroke-width="1.1" stroke-opacity="0.48"/>
+  </g>
+</svg>

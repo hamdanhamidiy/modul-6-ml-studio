@@ -1,0 +1,990 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   ML STUDIO · TRUE IDENTIA + COPY HASTE EDITORIAL ARCHITECTURE (ZERO AI SLOP)
+   1) Identia Full-Bleed Architectural Hero (Calm Typography + White Polygonal Cuts)
+   2) Copy Haste Obsidian Showcase (#090D16) — Unboxed Left List + Sticky Product Frame
+   3) Identia "Use Cases" Full-Width Hairline Interactive Rows (White Hover Reveal)
+   4) Identia "Who We Serve" Vertical-Hairline Geometric Architecture Strip
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Identia-Style Full-Width Architectural Hero ─────────────────────── */
+.id-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
+  align-items: stretch;
+  min-height: clamp(420px, 62vh, 560px);
+  background: linear-gradient(125deg, #F3F7FD 0%, #E3EEFC 52%, #C9DFFA 100%);
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: clamp(24px, 3vw, 40px);
+}
+
+.id-hero-left {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(28px, 4vw, 52px);
+}
+
+.id-hero-left h1 {
+  font-family: var(--sans) !important;
+  font-size: clamp(38px, 4.4vw, 64px) !important;
+  font-weight: 450 !important;
+  line-height: 1.04 !important;
+  letter-spacing: -0.042em !important;
+  color: var(--ink) !important;
+  margin: clamp(18px, 2.6vw, 42px) 0 24px !important;
+  padding: 0 !important;
+  max-width: 13ch;
+}
+
+.id-hero-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.id-hero-bottom p {
+  font-size: clamp(16px, 1.15vw, 17.5px) !important;
+  line-height: 1.5 !important;
+  color: var(--ink) !important;
+  max-width: 34ch;
+  margin: 0 !important;
+}
+
+.id-hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 8px;
+  background: var(--obsidian);
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+  font: 500 14.5px/1 var(--sans);
+  letter-spacing: -0.01em;
+  transition: background-color 180ms var(--ease), transform 180ms var(--ease);
+}
+
+.id-hero-cta:hover {
+  background: var(--accent);
+  transform: translateY(-1px);
+}
+
+.id-hero-cta:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.id-hero-right {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.id-hero-right svg {
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  display: block;
+}
+
+.id-float-tag {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.id-float-tag.t1 { top: 22%; left: 6%; }
+.id-float-tag.t2 { top: 53%; right: 6%; }
+.id-float-tag.t3 { bottom: 14%; left: 10%; }
+
+/* ── 2. Copy Haste + Identia Obsidian Showcase Band (#090D16) ───────────── */
+.st-key-labshow {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.045) 1px, transparent 0),
+    var(--obsidian);
+  background-size: 18px 18px;
+  color: #FFFFFF;
+  border-radius: 20px;
+  padding: clamp(32px, 4.6vw, 64px) clamp(24px, 4vw, 56px);
+  margin-bottom: clamp(36px, 4.5vw, 60px);
+  scroll-margin-top: 78px;
+}
+
+.st-key-labshow,
+.st-key-labshow > [data-testid="stVerticalBlock"],
+.st-key-labshow [data-testid="stHorizontalBlock"],
+.st-key-labshow [data-testid="stColumn"],
+.st-key-labshow [data-testid="column"] {
+  overflow: visible !important;
+}
+
+/* Two-Tone Identia Headline */
+.dark-band-head {
+  margin: 0 0 clamp(28px, 3.6vw, 48px);
+  max-width: 760px;
+}
+
+.dark-band-head h2 {
+  font-family: var(--sans) !important;
+  font-size: clamp(30px, 3.8vw, 54px) !important;
+  font-weight: 500 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.042em !important;
+  color: #FFFFFF !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.dark-band-head .muted-line {
+  display: block;
+  color: #7E8B9E;
+  font-weight: 400;
+}
+
+.st-key-labshow [data-testid="stHorizontalBlock"] {
+  align-items: flex-start !important;
+  gap: clamp(28px, 4.4vw, 68px) !important;
+}
+
+/* Copy Haste "Additional features" UNBOXED Hairline Left Rows (ZERO card chrome) */
+.st-key-labimage,
+.st-key-labtext,
+.st-key-labtabular {
+  position: relative;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 28px 0 32px;
+  min-height: clamp(210px, 32vh, 290px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: opacity 220ms var(--ease);
+}
+
+.st-key-labtabular {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.labstep-idx {
+  display: block;
+  font: 500 12px/1.3 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #60A5FA;
+  margin-bottom: 10px;
+}
+
+.labstep .labwarn {
+  color: #FDE68A;
+}
+
+.labstep h3 {
+  font-family: var(--sans) !important;
+  font-size: clamp(22px, 2vw, 28px) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.18 !important;
+  color: #FFFFFF !important;
+  margin: 0 0 8px !important;
+  padding: 0 !important;
+}
+
+.labstep p {
+  max-width: 34ch;
+  margin: 0 0 18px !important;
+  color: #94A3B8 !important;
+  font-size: 16px !important;
+  line-height: 1.54 !important;
+}
+
+.st-key-labimage:hover .labstep p,
+.st-key-labtext:hover .labstep p,
+.st-key-labtabular:hover .labstep p,
+.st-key-labimage:focus-within .labstep p,
+.st-key-labtext:focus-within .labstep p,
+.st-key-labtabular:focus-within .labstep p {
+  color: #E2E8F0 !important;
+}
+
+/* Crisp White Editorial Action Button on Obsidian Canvas */
+.st-key-labshow [data-testid="stButton"] button {
+  background: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+  color: var(--obsidian) !important;
+  min-height: 44px !important;
+  padding: 0 18px !important;
+  width: auto !important;
+  border-radius: 8px !important;
+  transition: transform 180ms var(--ease), background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease) !important;
+}
+
+.st-key-labshow [data-testid="stButton"] button p {
+  color: var(--obsidian) !important;
+  font-weight: 600 !important;
+}
+
+.st-key-labshow [data-testid="stButton"] button:hover {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #FFFFFF !important;
+}
+
+.st-key-labshow [data-testid="stButton"] button:hover p {
+  color: #FFFFFF !important;
+}
+
+.st-key-labshow [data-testid="stButton"] button:focus-visible {
+  outline: 3px solid #93C5FD !important;
+  outline-offset: 4px !important;
+}
+
+.lab-mobile-preview {
+  display: none;
+  margin: 12px 0 16px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* ── 3. Copy-Haste Sticky Framed Product Stage (Halftone Studio Mat) ────── */
+.labstage {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1.18;
+  max-height: calc(100vh - 118px);
+  min-height: 390px;
+  background: #132245;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.labpane {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 0;
+  transition: opacity 280ms var(--ease), transform 280ms var(--ease);
+}
+
+/* Copy Haste Floating View Pill above inner window */
+.labquote-pill {
+  align-self: center;
+  margin-bottom: 14px;
+  padding: 7px 16px;
+  border-radius: 10px;
+  background: rgba(9, 13, 22, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  font: 600 14px/1 var(--sans);
+  letter-spacing: -0.015em;
+}
+
+/* Pane 1: ResNet101 Halftone Blue Studio Mat + Optical Window */
+.labpane.labphoto {
+  background:
+    radial-gradient(circle at 1.5px 1.5px, rgba(255, 255, 255, 0.25) 1px, transparent 0),
+    linear-gradient(125deg, #DBEAFE 0%, #60A5FA 48%, #1D4ED8 100%);
+  background-size: 9px 9px, 100% 100%;
+  opacity: 1;
+  z-index: 1;
+  padding: clamp(18px, 2.4vw, 26px);
+}
+
+.labphoto-window {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #0F172A;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  box-shadow: 0 22px 44px -14px rgba(9, 13, 22, 0.55);
+  overflow: hidden;
+}
+
+.labphoto-svg {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+}
+
+.labphoto-svg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.labphoto-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 16px;
+  background: #090D16;
+  color: #CBD5E1;
+  font: 500 11.5px/1.2 var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.labphoto-classes {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.labphoto-classes .is-active {
+  color: #FFFFFF;
+  background: rgba(37, 99, 235, 0.5);
+  border: 1px solid rgba(147, 197, 253, 0.55);
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+
+/* Shared Product-Window Chrome */
+.labwin-chrome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  font: 500 11.5px/1 var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.labwin-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.labwin-dots i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.18);
+}
+
+.labwin-dots i:first-child {
+  background: var(--accent);
+}
+
+/* Pane 2: BERT Copy-Haste Dark Window on Cobalt Halftone Mat */
+.labpane.labquote {
+  background:
+    radial-gradient(circle at 1.5px 1.5px, rgba(255, 255, 255, 0.22) 1px, transparent 0),
+    linear-gradient(130deg, #1E3A8A 0%, #2563EB 60%, #60A5FA 100%);
+  background-size: 9px 9px, 100% 100%;
+  color: #FFFFFF;
+  z-index: 2;
+  padding: clamp(18px, 2.4vw, 26px);
+  transform: translateY(10px);
+}
+
+.labquote-window {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #0F172A;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  box-shadow: 0 22px 44px -14px rgba(9, 13, 22, 0.65);
+  overflow: hidden;
+}
+
+.labquote-window .labwin-chrome {
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+  color: #93C5FD;
+}
+
+.labquote-window .labwin-dots i {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.labquote-window .labwin-dots i:first-child {
+  background: #60A5FA;
+}
+
+.labquote-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: clamp(18px, 2.6vw, 28px);
+}
+
+.labquote-body {
+  font-family: var(--serif);
+  font-size: clamp(20px, 2.2vw, 34px);
+  font-weight: 400;
+  line-height: 1.26;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.labquote-hl {
+  position: relative;
+  display: inline-block;
+  font-style: italic;
+  color: #BFDBFE;
+  padding: 0 2px;
+}
+
+.labquote-hl::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2.5px;
+  background: #60A5FA;
+  transform-origin: left center;
+}
+
+.labquote-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.labtok {
+  padding: 5px 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  font: 500 11.5px/1 var(--mono);
+  color: #CBD5E1;
+}
+
+.labtok.hi {
+  border-color: rgba(96, 165, 250, 0.55);
+  background: rgba(37, 99, 235, 0.34);
+  color: #FFFFFF;
+}
+
+.labpane-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font: 500 11.5px/1.3 var(--mono);
+  color: #CBD5E1;
+}
+
+/* Pane 3: TabNet Crisp White Data Window on Ice-Blue Halftone Mat */
+.labpane.labtable {
+  background:
+    radial-gradient(circle at 1.5px 1.5px, rgba(37, 99, 235, 0.24) 1px, transparent 0),
+    linear-gradient(130deg, #E0EEFF 0%, #93C5FD 65%, #3B82F6 100%);
+  background-size: 9px 9px, 100% 100%;
+  color: var(--ink);
+  z-index: 3;
+  padding: clamp(18px, 2.4vw, 26px);
+  transform: translateY(10px);
+}
+
+.labtable-window {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 12px;
+  box-shadow: 0 22px 44px -14px rgba(15, 23, 42, 0.28);
+  overflow: hidden;
+}
+
+.labtable-window .labwin-chrome {
+  color: var(--accent-deep);
+  background: var(--bg);
+}
+
+.labtable-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: clamp(14px, 2.2vw, 24px);
+}
+
+.labtable-dl-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.labtable-sweep {
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  top: 0;
+  height: 25%;
+  background: var(--surface-tint);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.labtable dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin: 0;
+  position: relative;
+}
+
+.labtable dt,
+.labtable dd {
+  margin: 0;
+  padding: 10px 6px;
+  border-top: 1px solid var(--line);
+  font-size: clamp(14.5px, 1.25vw, 18px);
+  line-height: 1.32;
+}
+
+.labtable dt:first-of-type,
+.labtable dd:first-of-type {
+  border-top: 0;
+}
+
+.labtable dt {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.labtable dd {
+  text-align: right;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.labtable-tracks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.labtable-track {
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font: 500 11.5px/1.3 var(--mono);
+  color: var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.labtable-track.tl {
+  background: var(--surface-tint);
+  border-color: var(--accent-border);
+  color: var(--accent-deep);
+}
+
+.labtable-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  font: 500 11.5px/1.3 var(--mono);
+  color: var(--muted);
+}
+
+/* ── 4. Identia "Use Cases" Full-Width Interactive List (Light Surface) ─── */
+.id-usecases {
+  margin: clamp(16px, 2.6vw, 36px) 0 clamp(36px, 4.5vw, 56px);
+}
+
+.id-section-head {
+  margin-bottom: 24px;
+}
+
+.id-section-head h2 {
+  font-family: var(--sans) !important;
+  font-size: clamp(28px, 3.2vw, 44px) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.04em !important;
+  line-height: 1.1 !important;
+  color: var(--ink) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.id-section-head .muted-line {
+  display: block;
+  color: #64748B;
+  font-weight: 400;
+}
+
+.id-uc-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1.1fr) minmax(0, 1.2fr) auto;
+  align-items: center;
+  gap: 16px 24px;
+  padding: 24px 18px;
+  border-top: 1px solid var(--line);
+  transition: background-color 200ms var(--ease);
+}
+
+.id-uc-row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.id-uc-row:hover {
+  background: var(--surface);
+}
+
+.id-uc-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: var(--surface-subtle);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+}
+
+.id-uc-title {
+  font-size: clamp(19px, 1.6vw, 23px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.id-uc-desc {
+  font-size: 15.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.id-uc-tag {
+  font: 500 12px/1 var(--mono);
+  color: var(--accent-deep);
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--surface-tint);
+}
+
+/* ── 5. Identia "Who We Serve" Vertical-Hairline Architecture Strip ─────── */
+.id-pillars {
+  margin: 0 0 28px;
+}
+
+.id-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.id-pillar {
+  padding: 32px 24px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  transition: background-color 200ms var(--ease);
+}
+
+.id-pillar:last-child {
+  border-right: 0;
+}
+
+.id-pillar:hover {
+  background: var(--surface);
+}
+
+.id-pillar-art {
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+}
+
+.id-pillar-foot {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.id-hex-num {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  font: 500 12px/1 var(--mono);
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.id-pillar-foot h3 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 4px;
+}
+
+.id-pillar-foot p {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ── 6. Desktop Scroll-Driven Timeline + Hover/Focus Choreography ───────── */
+@media (min-width: 851px) {
+  .st-key-labshow [data-testid="stColumn"]:has(.labstage),
+  .st-key-labshow [data-testid="column"]:has(.labstage) {
+    position: sticky;
+    top: 76px;
+    align-self: flex-start;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes labshowup {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes labFocusBreath {
+      0%, 100% { transform: scale(1); opacity: 0.94; }
+      50% { transform: scale(0.96); opacity: 0.68; }
+    }
+
+    @keyframes labScanMove {
+      0%, 100% { transform: translateY(0); opacity: 0.2; }
+      50% { transform: translateY(290px); opacity: 0.65; }
+    }
+
+    @keyframes labUnderlineDraw {
+      0%, 16% { transform: scaleX(0); opacity: 0.35; }
+      32%, 82% { transform: scaleX(1); opacity: 1; }
+      96%, 100% { transform: scaleX(0); opacity: 0.35; }
+    }
+
+    @keyframes labRowSweep {
+      0%, 20% { transform: translateY(0%); }
+      25%, 45% { transform: translateY(100%); }
+      50%, 70% { transform: translateY(200%); }
+      75%, 95% { transform: translateY(300%); }
+      100% { transform: translateY(0%); }
+    }
+
+    .lab-focus-brackets {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: labFocusBreath 3.8s var(--ease) infinite;
+    }
+    .lab-focus-scan {
+      animation: labScanMove 3.8s var(--ease) infinite;
+    }
+    .labquote-hl.hl-a::after {
+      animation: labUnderlineDraw 4.6s var(--ease) infinite;
+    }
+    .labquote-hl.hl-b::after {
+      animation: labUnderlineDraw 4.6s var(--ease) 1.5s infinite;
+    }
+    .labtable-sweep {
+      animation: labRowSweep 6.4s var(--ease) infinite;
+    }
+
+    @supports (timeline-scope: --second) and (animation-timeline: view()) {
+      .st-key-labshow {
+        timeline-scope: --second, --third;
+      }
+      .st-key-labtext {
+        view-timeline-name: --second;
+      }
+      .st-key-labtabular {
+        view-timeline-name: --third;
+      }
+      .labpane.labquote {
+        animation: labshowup linear both;
+        animation-timeline: --second;
+        animation-range: cover 28% cover 48%;
+      }
+      .labpane.labtable {
+        animation: labshowup linear both;
+        animation-timeline: --third;
+        animation-range: cover 24% cover 44%;
+      }
+    }
+  }
+
+  /* Hover & Keyboard Focus Override (280ms crossfade, restores scroll on leave) */
+  .st-key-labshow:has(:is(.st-key-labimage, .st-key-labtext, .st-key-labtabular):is(:hover, :focus-within)) .labpane {
+    animation: none !important;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 280ms var(--ease), transform 280ms var(--ease);
+  }
+  .st-key-labshow:has(.st-key-labimage:is(:hover, :focus-within)) .labpane.labphoto,
+  .st-key-labshow:has(.st-key-labtext:is(:hover, :focus-within)) .labpane.labquote,
+  .st-key-labshow:has(.st-key-labtabular:is(:hover, :focus-within)) .labpane.labtable {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    z-index: 6;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .st-key-labshow [data-testid="stButton"] button:hover {
+    transform: translateX(4px);
+  }
+}
+
+/* ── 7. Narrow Screens (Tablet <= 850px & Mobile 390px) ─────────────────── */
+@media (max-width: 850px) {
+  .id-hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .id-hero-left {
+    padding: 24px 20px 18px;
+  }
+  .id-hero-left h1 {
+    margin: 10px 0 14px !important;
+    font-size: clamp(32px, 8.2vw, 46px) !important;
+  }
+  .id-hero-right svg {
+    min-height: 220px;
+    max-height: 280px;
+  }
+  .id-float-tag.t2,
+  .id-float-tag.t3 {
+    display: none;
+  }
+  .st-key-labshow {
+    padding: 24px 18px;
+    border-radius: 16px;
+  }
+  .st-key-labshow [data-testid="stHorizontalBlock"] {
+    flex-direction: column !important;
+    gap: 0 !important;
+  }
+  .st-key-labshow [data-testid="stColumn"]:has(.labstage),
+  .st-key-labshow [data-testid="column"]:has(.labstage) {
+    display: none !important;
+  }
+  .st-key-labshow [data-testid="stColumn"]:has(.labstep),
+  .st-key-labshow [data-testid="column"]:has(.labstep) {
+    width: 100% !important;
+    flex: 1 1 100% !important;
+  }
+  .st-key-labimage,
+  .st-key-labtext,
+  .st-key-labtabular {
+    min-height: 0;
+    padding: 20px 0 24px;
+  }
+  .lab-mobile-preview {
+    display: block;
+  }
+  .lab-mobile-svg {
+    background: #1D4ED8;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    height: 196px;
+    overflow: hidden;
+  }
+  .lab-mobile-svg svg {
+    height: 196px;
+    width: auto;
+    max-width: 100%;
+    display: block;
+  }
+  .lab-mobile-preview .labquote-body {
+    font-size: 19px;
+  }
+  .lab-mobile-preview dl {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    margin: 0;
+  }
+  .lab-mobile-preview dt,
+  .lab-mobile-preview dd {
+    margin: 0;
+    font-size: 14.5px;
+    padding: 8px 4px;
+    border-top: 1px solid var(--line);
+  }
+  .lab-mobile-preview dt:first-of-type,
+  .lab-mobile-preview dd:first-of-type {
+    border-top: 0;
+  }
+  .lab-mobile-preview dt { color: var(--muted); }
+  .lab-mobile-preview dd { text-align: right; font-weight: 600; color: var(--ink); }
+  .st-key-labshow [data-testid="stButton"] button {
+    width: 100% !important;
+  }
+  .id-uc-row {
+    grid-template-columns: 38px 1fr;
+    gap: 10px 14px;
+    padding: 18px 8px;
+  }
+  .id-uc-desc,
+  .id-uc-tag {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .id-pillars-grid {
+    grid-template-columns: 1fr;
+  }
+  .id-pillar {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 20px 8px;
+  }
+  .id-pillar:last-child {
+    border-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .labpane,
+  .lab-focus-brackets,
+  .lab-focus-scan,
+  .labquote-hl::after,
+  .labtable-sweep,
+  .st-key-labshow [data-testid="stButton"] button {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+  .labpane.labphoto {
+    opacity: 1;
+  }
+}
