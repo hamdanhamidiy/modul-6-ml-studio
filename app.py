@@ -8,6 +8,7 @@ import streamlit as st
 from PIL import Image, UnidentifiedImageError
 
 import inference as ml
+from extra_model import iris
 
 st.set_page_config(
     page_title='ML Studio | Modul 06',
@@ -355,21 +356,25 @@ def nice_field_label(name: str) -> str:
 
 
 # ── Top Navigation Bar ───────────────────────────────────────────────────────
-PAGES = ['Overview', 'Image classification', 'Text classification', 'Tabular classification']
+PAGES = ['Overview', 'Image classification', 'Text classification', 'Tabular classification', 'Iris']
 NAV_LABELS = {
     'Overview': 'Beranda',
     'Image classification': 'Gambar',
     'Text classification': 'Teks',
     'Tabular classification': 'Tabular',
+    'Iris': 'Iris',
 }
 
 model_statuses = {k: ml.artifact_status(k) for k in ('image', 'text', 'tabular')}
+model_statuses['iris'] = {'ready': iris.ARTIFACT.is_file(), 'files': ['iris.json'],
+                          'total_bytes': iris.ARTIFACT.stat().st_size if iris.ARTIFACT.is_file() else 0,
+                          'lfs_pointers': []}
 ready_count = sum(1 for s in model_statuses.values() if s['ready'])
-status_pill_cls = 'nav-status-pill' if ready_count == 3 else 'nav-status-pill warn'
-status_pill_txt = f'{ready_count}/3 Siap'
+status_pill_cls = 'nav-status-pill' if ready_count == 4 else 'nav-status-pill warn'
+status_pill_txt = f'{ready_count}/4 berkas model'
 
 with st.container(key='topnav'):
-    brand_col, nav_col, right_col = st.columns([1.0, 1.6, 1.0], gap='small', vertical_alignment='center')
+    brand_col, nav_col, right_col = st.columns([0.85, 2.5, 0.95], gap='small', vertical_alignment='center')
     with brand_col:
         st.markdown(
             compact_html("""
@@ -398,7 +403,7 @@ with st.container(key='topnav'):
         st.markdown(
             compact_html(f"""
             <div class="nav-right">
-              <span class="nav-meta-pill">Modul 06</span>
+              
               <span class="{status_pill_cls}">{html.escape(status_pill_txt)}</span>
             </div>
             """),
@@ -418,7 +423,7 @@ if page == 'Overview':
               <h1>Uji model dengan data sendiri.</h1>
             </div>
             <div class="id-hero-bottom">
-              <p>Unggah foto gestur tangan, tulis ulasan Inggris, atau isi profil data untuk melihat prediksi langsung dari bobot terlatih.</p>
+              <p>Kenali gestur tangan, analisis ulasan, bandingkan pendapatan, atau tentukan spesies bunga Iris.</p>
               <a class="id-hero-cta" href="#model-studio" target="_self">
                 <span>Pilih model</span>
                 <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -448,7 +453,7 @@ if page == 'Overview':
         st.markdown(
             compact_html("""
             <div class="dark-band-head" id="model-studio">
-              <h2>Tiga arsitektur. Satu studio.<span class="muted-line">Seluruh prediksi dijalankan langsung dari bobot terlatih Modul 5.</span></h2>
+              <h2>Pilih data uji<span class="muted-line">Tiga tugas Modul 5 dan satu eksperimen Iris.</span></h2>
             </div>
             """),
             unsafe_allow_html=True,
@@ -478,106 +483,12 @@ if page == 'Overview':
         with visual:
             st.markdown(build_sticky_stage_html(gesture_svg), unsafe_allow_html=True)
 
-    st.markdown(
-        compact_html("""
-        <section class="id-usecases" aria-label="Ringkasan tugas model">
-          <div class="id-section-head">
-            <h2>Tugas klasifikasi.<span class="muted-line">Tiga domain data dengan praproses identik pelatihan.</span></h2>
-          </div>
-          <div class="id-uc-row">
-            <div class="id-uc-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                <path d="M4 8V5a1 1 0 0 1 1-1h3m8 0h3a1 1 0 0 1 1 1v3m0 8v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/>
-                <circle cx="12" cy="12" r="3"/>
-              </svg>
-            </div>
-            <div class="id-uc-title">Klasifikasi Gestur Tangan</div>
-            <div class="id-uc-desc">Kenali kelas batu, gunting, atau kertas dari foto dengan ResNet101 pretrained ImageNet.</div>
-            <span class="id-uc-tag">224&times;224 RGB</span>
-          </div>
-          <div class="id-uc-row">
-            <div class="id-uc-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                <path d="M4 6h16M4 12h11M4 18h14"/>
-              </svg>
-            </div>
-            <div class="id-uc-title">Analisis Sentimen Ulasan</div>
-            <div class="id-uc-desc">Deteksi sentimen negatif, netral, atau positif pada ulasan produk berbahasa Inggris dengan BERT.</div>
-            <span class="id-uc-tag">WordPiece 128</span>
-          </div>
-          <div class="id-uc-row">
-            <div class="id-uc-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                <rect x="3" y="4" width="18" height="16" rx="2"/>
-                <path d="M3 10h18M9 10v10"/>
-              </svg>
-            </div>
-            <div class="id-uc-title">Kategori Pendapatan Tabular</div>
-            <div class="id-uc-desc">Bandingkan langsung probabilitas TabNet Transfer Learning dan From Scratch dari 12 atribut profil.</div>
-            <span class="id-uc-tag">98 Encoded</span>
-          </div>
-        </section>
-
-        <section class="id-pillars" aria-label="Alur inferensi model">
-          <div class="id-section-head">
-            <h2>Alur inferensi.<span class="muted-line">Dari masukan mentah hingga probabilitas kelas.</span></h2>
-          </div>
-          <div class="id-pillars-grid">
-            <div class="id-pillar">
-              <div class="id-pillar-art" aria-hidden="true">
-                <svg width="78" height="78" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.3">
-                  <polygon points="40,8 68,24 68,56 40,72 12,56 12,24" stroke-dasharray="3 3" opacity="0.55"/>
-                  <polygon points="40,18 60,30 60,52 40,64 20,52 20,30"/>
-                  <polygon points="40,28 52,35 52,48 40,55 28,48 28,35"/>
-                </svg>
-              </div>
-              <div class="id-pillar-foot">
-                <span class="id-hex-num">1</span>
-                <div>
-                  <h3>Validasi &amp; praproses</h3>
-                  <p>EXIF transpose &amp; resize 224&times;224, tokenisasi WordPiece 128 token, atau transformasi 98 fitur tabular.</p>
-                </div>
-              </div>
-            </div>
-            <div class="id-pillar">
-              <div class="id-pillar-art" aria-hidden="true">
-                <svg width="78" height="78" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.3">
-                  <rect x="14" y="34" width="10" height="32" rx="3"/>
-                  <rect x="28" y="20" width="10" height="46" rx="3"/>
-                  <rect x="42" y="28" width="10" height="38" rx="3" stroke-dasharray="3 3"/>
-                  <rect x="56" y="14" width="10" height="52" rx="3"/>
-                </svg>
-              </div>
-              <div class="id-pillar-foot">
-                <span class="id-hex-num">2</span>
-                <div>
-                  <h3>Eksekusi bobot asli</h3>
-                  <p>Inferensi lokal langsung menggunakan artefak ResNet101, BERT-base, serta TabNet Transfer &amp; From Scratch.</p>
-                </div>
-              </div>
-            </div>
-            <div class="id-pillar">
-              <div class="id-pillar-art" aria-hidden="true">
-                <svg width="78" height="78" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.3">
-                  <circle cx="40" cy="40" r="28"/>
-                  <circle cx="40" cy="40" r="19"/>
-                  <circle cx="40" cy="40" r="10"/>
-                  <path d="M40 40 L20 60 A28 28 0 0 0 60 60 Z" fill="#F7F8FA" stroke-dasharray="3 3"/>
-                </svg>
-              </div>
-              <div class="id-pillar-foot">
-                <span class="id-hex-num">3</span>
-                <div>
-                  <h3>Distribusi probabilitas</h3>
-                  <p>Menampilkan kelas teratas dan skor probabilitas aktual yang terpisah tegas dari metrik evaluasi data uji.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-        """),
-        unsafe_allow_html=True,
-    )
+    with st.container(key='iris_feature'):
+        intro, action = st.columns([3, 1], vertical_alignment='center')
+        with intro:
+            st.markdown('<div class="iris-title"><small>04 / Regresi logistik</small><h2>Spesies bunga Iris</h2><p>Ukur kelopak dan mahkota untuk membedakan tiga spesies bunga.</p></div>', unsafe_allow_html=True)
+        with action:
+            st.button('Uji Iris →', key='open_iris', on_click=go, args=('Iris',), use_container_width=True)
 
     with st.expander('Bagaimana prediksi dibuat?'):
         st.write(
@@ -619,7 +530,8 @@ elif page == 'Image classification':
             '<div class="ws-step-head"><span class="ws-step-num">1</span><span class="ws-step-title">Unggah foto gestur tangan</span><span class="ws-step-sub">Masukan</span></div>',
             unsafe_allow_html=True,
         )
-        upload = st.file_uploader(
+        source = st.radio('Sumber gambar', ['Unggah', 'Kamera'], horizontal=True)
+        upload = st.camera_input('Ambil foto gestur tangan') if source == 'Kamera' else st.file_uploader(
             'Pilih berkas gambar (JPG, JPEG, PNG, WEBP)',
             type=['jpg', 'jpeg', 'png', 'webp'],
             key='resnet_uploader',
@@ -628,6 +540,9 @@ elif page == 'Image classification':
 
         image = None
         img_fp = None
+        if upload is not None and upload.size > 10 * 1024 * 1024:
+            st.error('Ukuran berkas melebihi 10 MB.')
+            upload = None
         if upload is not None:
             raw_bytes = upload.getvalue()
             img_fp = hashlib.sha256(raw_bytes).hexdigest()
@@ -676,7 +591,10 @@ elif page == 'Image classification':
                     'probs': probs,
                     'latency_ms': elapsed_ms,
                 }
+                st.session_state['tested_image'] = 'Berhasil'
             except Exception as exc:
+                st.session_state['tested_image'] = 'Gagal'
+                st.session_state.pop('image_pred', None)
                 st.error(f'Inferensi gagal: {exc}')
 
         saved = st.session_state.get('image_pred')
@@ -800,7 +718,10 @@ elif page == 'Text classification':
                     'probs': probs,
                     'latency_ms': elapsed_ms,
                 }
+                st.session_state['tested_text'] = 'Berhasil'
             except Exception as exc:
+                st.session_state['tested_text'] = 'Gagal'
+                st.session_state.pop('text_pred', None)
                 st.error(f'Inferensi gagal: {exc}')
 
         saved = st.session_state.get('text_pred')
@@ -826,6 +747,37 @@ elif page == 'Text classification':
 
 
 # ── PAGE 4: KLASIFIKASI TABULAR (TABNET) ─────────────────────────────────────
+elif page == 'Iris':
+    st.markdown('<div class="iris-title"><small>04 / Regresi logistik</small><h1>Spesies bunga Iris</h1><p>Gunakan contoh atau sesuaikan empat ukuran dalam sentimeter.</p></div>', unsafe_allow_html=True)
+    presets = {'Sampel A': (5.1, 3.5, 1.4, 0.2), 'Sampel B': (6.4, 3.2, 4.5, 1.5),
+               'Sampel C': (6.3, 3.3, 6.0, 2.5)}
+    left, right = st.columns([1, 1], gap='large')
+    with left:
+        choice = st.radio('Contoh pengukuran', list(presets), horizontal=True)
+        labels = ['Panjang kelopak', 'Lebar kelopak', 'Panjang mahkota', 'Lebar mahkota']
+        values = tuple(st.number_input(label + ' (cm)', min_value=0.1, max_value=20.0,
+                        value=v, step=0.1, key=f'iris_{choice}_{n}')
+                       for n,(label,v) in enumerate(zip(labels, presets[choice])))
+        if st.button('Identifikasi bunga', type='primary', use_container_width=True):
+            try:
+                st.session_state.iris_pred = (values, iris.predict(values))
+                st.session_state['tested_iris'] = 'Berhasil'
+            except (OSError, ValueError, KeyError) as exc:
+                st.session_state['tested_iris'] = 'Gagal'
+                st.session_state.pop('iris_pred', None)
+                st.error(f'Periksa data dan berkas Iris. {exc}')
+    with right:
+        saved = st.session_state.get('iris_pred')
+        if saved and saved[0] == values:
+            render_prediction(saved[1], title='Prediksi spesies')
+        else:
+            render_empty_panel('Menunggu pengukuran', 'Klik Identifikasi bunga untuk melihat probabilitas tiap spesies.')
+    with st.expander('Tentang eksperimen Iris'):
+        st.write('StandardScaler menstandarkan empat ukuran sebelum regresi logistik menghitung peluang setosa, versicolor dan virginica. Dashboard Flask menggunakan parameter yang sama.')
+        if iris.ARTIFACT.is_file():
+            metrics = iris.load()['metrics']
+            st.caption(f"Akurasi uji {metrics['accuracy']:.2%} · Macro F1 {metrics['macro_f1']:.3f} · {metrics['test_size']} sampel")
+
 else:
     available = ready('tabular')
     meta = ml.metadata('tabular') if available else None
@@ -966,7 +918,10 @@ else:
                         'baseline': baseline,
                         'latency_ms': elapsed_ms,
                     }
+                    st.session_state['tested_tabular'] = 'Berhasil'
                 except Exception as exc:
+                    st.session_state['tested_tabular'] = 'Gagal'
+                    st.session_state.pop('tabular_pred', None)
                     st.error(f'Inferensi gagal: {exc}')
 
             saved = st.session_state.get('tabular_pred')
@@ -1034,11 +989,11 @@ else:
 # ── System Diagnostics & Footer ──────────────────────────────────────────────
 st.markdown('<div style="height:18px"></div>', unsafe_allow_html=True)
 with st.expander('Diagnostik dan status model'):
-    diag_cols = st.columns(3, gap='medium')
-    for col, (key, name) in zip(diag_cols, [('image', 'ResNet101'), ('text', 'BERT-base'), ('tabular', 'TabNet')]):
+    diag_cols = st.columns(4, gap='medium')
+    for col, (key, name) in zip(diag_cols, [('image', 'ResNet101'), ('text', 'BERT-base'), ('tabular', 'TabNet'), ('iris', 'Iris')]):
         info = model_statuses[key]
-        status_cls = 'status-text yes' if info['ready'] else 'status-text'
-        state_txt = 'Siap' if info['ready'] else ('Pointer LFS' if info['lfs_pointers'] else 'Belum tersedia')
+        status_cls = 'status-text yes' if st.session_state.get('tested_' + key) == 'Berhasil' else 'status-text'
+        state_txt = st.session_state.get('tested_' + key, 'Belum diuji') if info['ready'] else ('Pointer LFS' if info['lfs_pointers'] else 'Belum tersedia')
         with col:
             st.markdown(
                 compact_html(f"""

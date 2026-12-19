@@ -1,6 +1,8 @@
 from pathlib import Path
-import math
-import joblib
+if __package__:
+    from . import iris
+else:
+    import iris
 from flask import Flask, render_template, request
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -9,8 +11,7 @@ app = Flask(
     template_folder=str(BASE_DIR / 'templates'),
     static_folder=str(BASE_DIR / 'static'),
 )
-path = BASE_DIR / 'iris_model.joblib'
-artifact = joblib.load(path) if path.is_file() else None
+artifact = iris.load()
 
 @app.route('/', methods=['GET','POST'])
 def index():
@@ -20,12 +21,7 @@ def index():
     if request.method == 'POST':
         try:
             values = [float(request.form[f'x{i}']) for i in range(4)]
-            if not all(math.isfinite(v) and 0 < v <= 20 for v in values):
-                raise ValueError('Masukkan ukuran antara 0 dan 20 cm.')
-            if artifact is None:
-                raise ValueError('Jalankan train.py terlebih dahulu.')
-            probabilities = artifact['model'].predict_proba([values])[0]
-            prediction = list(zip(artifact['classes'], [float(p) for p in probabilities]))
+            prediction = list(iris.predict(values).items())
             prediction.sort(key=lambda item:item[1], reverse=True)
         except (ValueError,KeyError) as exc:
             error = str(exc)
