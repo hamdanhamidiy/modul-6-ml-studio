@@ -517,7 +517,7 @@ elif page == 'Image classification':
     render_task_header(
         '01 · ResNet101',
         'Klasifikasi gestur tangan',
-        'Unggah foto tangan berbentuk batu, gunting, atau kertas untuk melihat distribusi probabilitas ResNet101.',
+        'Pilih contoh, unggah foto, atau gunakan kamera untuk melihat distribusi probabilitas ResNet101.',
         'ResNet101 dengan backbone pretrained ImageNet yang dibekukan dan classification head tiga kelas (Paper, Rock, Scissors). '
         'Pipeline: EXIF transpose, konversi RGB, bilinear resize 224×224, lalu praproses internal ResNet tanpa augmentasi.',
         [('Backbone', 'ResNet101'), ('Input', '224×224 RGB'), ('Kelas', 'Paper · Rock · Scissors')],
@@ -527,19 +527,36 @@ elif page == 'Image classification':
     left, right = st.columns([1.08, 1], gap='large')
     with left:
         st.markdown(
-            '<div class="ws-step-head"><span class="ws-step-num">1</span><span class="ws-step-title">Unggah foto gestur tangan</span><span class="ws-step-sub">Masukan</span></div>',
+            '<div class="ws-step-head"><span class="ws-step-num">1</span><span class="ws-step-title">Pilih foto gestur tangan</span><span class="ws-step-sub">Masukan</span></div>',
             unsafe_allow_html=True,
         )
-        source = st.radio('Sumber gambar', ['Unggah', 'Kamera'], horizontal=True)
-        upload = st.camera_input('Ambil foto gestur tangan') if source == 'Kamera' else st.file_uploader(
-            'Pilih berkas gambar (JPG, JPEG, PNG, WEBP)',
-            type=['jpg', 'jpeg', 'png', 'webp'],
-            key='resnet_uploader',
-        )
-        st.caption('Format didukung: JPG, JPEG, PNG, WEBP · Maks. 10 MB · Maks. 20 megapiksel.')
+        source = st.radio('Sumber gambar', ['Contoh', 'Unggah', 'Kamera'], horizontal=True)
+        image = img_fp = upload = None
+        if source == 'Contoh':
+            samples = {'Batu': 'rock', 'Gunting': 'scissors', 'Kertas': 'paper'}
+            selected = st.session_state.setdefault('gesture_sample', 'Batu')
+            for col, (label, slug) in zip(st.columns(3), samples.items()):
+                path = ASSETS / 'samples' / f'{slug}.png'
+                with col:
+                    if not path.is_file():
+                        st.warning(f'Foto {label} tidak tersedia.')
+                        continue
+                    st.image(str(path), use_container_width=True)
+                    st.button(label, key=f'choose_{slug}', use_container_width=True,
+                              type='primary' if selected == label else 'secondary',
+                              on_click=st.session_state.update, args=({'gesture_sample': label},))
+                    if selected == label:
+                        with Image.open(path) as photo:
+                            image = photo.copy()
+                        img_fp = hashlib.sha256(path.read_bytes()).hexdigest()
+            st.caption(f'Pilihan Anda · **{selected}**  —  Foto [DrGFreeman](https://www.kaggle.com/datasets/drgfreeman/rockpaperscissors) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)')
+        elif source == 'Kamera':
+            upload = st.camera_input('Ambil foto gestur tangan')
+        else:
+            upload = st.file_uploader('Pilih berkas gambar (JPG, JPEG, PNG, WEBP)',
+                                      type=['jpg', 'jpeg', 'png', 'webp'], key='resnet_uploader')
+            st.caption('Maks. 10 MB · Maks. 20 megapiksel.')
 
-        image = None
-        img_fp = None
         if upload is not None and upload.size > 10 * 1024 * 1024:
             st.error('Ukuran berkas melebihi 10 MB.')
             upload = None
@@ -610,7 +627,7 @@ elif page == 'Image classification':
         else:
             render_empty_panel(
                 'Menunggu foto gestur',
-                'Unggah gambar batu, gunting, atau kertas di panel kiri lalu klik Klasifikasikan gambar.',
+                'Pilih foto lalu klik Klasifikasikan gambar.',
             )
 
 

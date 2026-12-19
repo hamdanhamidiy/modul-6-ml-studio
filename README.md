@@ -31,3 +31,9 @@ Buka http://127.0.0.1:5000/ lalu kirim formulir. Flask berjalan sebagai server t
 ## Pemeriksaan sebelum demo
 
 Uji foto tangan, ulasan positif dan negatif, kedua preset profil dan tiga sampel Iris. Pastikan setiap hasil berubah sesuai masukan. Periksa TabNet dengan python -m unittest discover -s tests -p test_assignment6.py setelah dependensi terpasang dan berkas model tersedia.
+
+### Foto contoh ResNet101
+
+Pilih Gambar → Contoh, klik Batu, Gunting, atau Kertas lalu Klasifikasikan gambar. Foto contoh memakai jalur prediksi yang sama dengan unggahan. Contoh ini untuk demonstrasi, bukan evaluasi independen.
+
+Foto asli [Rock Paper Scissors Images oleh DrGFreeman](https://www.kaggle.com/datasets/drgfreeman/rockpaperscissors), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), dari [salinan dataset](https://github.com/GReturn/RPS-CNN/tree/main/data/rps-cv-images). Hanya nama berkas diubah di assets/samples/ dari rock/00nKV8oHuTGi20gq.png, scissors/0657zSfiTYzP2jrl.png dan paper/0Og76sl5CJhbxWWx.png menjadi rock.png, scissors.png dan paper.png.
