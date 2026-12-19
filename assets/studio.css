@@ -950,18 +950,18 @@
   }
   .st-key-topnav [role="radiogroup"] {
     display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: 4px !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 2px !important;
     width: 100% !important;
   }
   .st-key-topnav [role="radiogroup"] label {
-    padding: 0 4px !important;
+    padding: 0 2px !important;
     height: 44px !important;
     min-height: 44px !important;
     width: 100% !important;
   }
   .st-key-topnav [role="radiogroup"] label p {
-    font-size: 13.5px !important;
+    font-size: 12.5px !important;
   }
   .st-key-topnav [role="radiogroup"] label:has(input:checked)::after {
     left: 10px;

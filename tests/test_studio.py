@@ -34,6 +34,14 @@ def test_resnet101_real_inference_and_modes():
         assert math.isclose(sum(probs.values()), 1.0, rel_tol=1e-3, abs_tol=1e-3)
         assert all(0.0 <= v <= 1.0 for v in probs.values())
 
+    # Test built-in authentic dataset samples classify to their true labels
+    for expected in ('rock', 'scissors', 'paper'):
+        sample_path = ROOT / 'assets' / 'samples' / f'{expected}.png'
+        assert sample_path.is_file(), f'Missing built-in sample: {sample_path}'
+        with Image.open(sample_path) as sample_img:
+            probs = ml.predict_image(model, sample_img, meta)
+        assert max(probs, key=probs.get) == expected, f'Expected {expected}, got {probs}'
+
 
 def test_bert_real_sentiment_inference():
     meta = ml.metadata('text')
@@ -97,9 +105,7 @@ def test_tabnet_real_inference_transfer_and_scratch():
 
 
 def test_extra_model_flask_app():
-    spec = importlib.util.spec_from_file_location('extra_iris_app', ROOT / 'extra_model' / 'app.py')
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
+    from extra_model import app as mod
 
     client = mod.app.test_client()
     r_get = client.get('/')
@@ -112,7 +118,7 @@ def test_extra_model_flask_app():
 
     r_bad = client.post('/', data={'x0': '99', 'x1': '3.5', 'x2': '1.4', 'x3': '0.2'})
     assert r_bad.status_code == 200
-    assert b'antara 0 dan 20 cm' in r_bad.data
+    assert b'lebih dari 0 hingga 20 cm' in r_bad.data
 
 
 def test_streamlit_apptest_navigation_and_inference():

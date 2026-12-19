@@ -549,13 +549,16 @@ elif page == 'Image classification':
                         with Image.open(path) as photo:
                             image = photo.copy()
                         img_fp = hashlib.sha256(path.read_bytes()).hexdigest()
-            st.caption(f'Pilihan Anda · **{selected}**  —  Foto [DrGFreeman](https://www.kaggle.com/datasets/drgfreeman/rockpaperscissors) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)')
+            st.caption(
+                f'Pilihan Anda · **{selected}**  —  Dataset asli [Rock Paper Scissors (Laurence Moroney)](https://laurencemoroney.com/datasets.html) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)'
+            )
         elif source == 'Kamera':
             upload = st.camera_input('Ambil foto gestur tangan')
+            st.caption('Tips: model ResNet101 dilatih pada dataset berlatar putih/terang polos; latar terang polos memberi prediksi paling akurat.')
         else:
             upload = st.file_uploader('Pilih berkas gambar (JPG, JPEG, PNG, WEBP)',
                                       type=['jpg', 'jpeg', 'png', 'webp'], key='resnet_uploader')
-            st.caption('Maks. 10 MB · Maks. 20 megapiksel.')
+            st.caption('Maks. 10 MB · Maks. 20 megapiksel · Latar terang/putih polos direkomendasikan sesuai data latih Modul 5.')
 
         if upload is not None and upload.size > 10 * 1024 * 1024:
             st.error('Ukuran berkas melebihi 10 MB.')
@@ -765,11 +768,24 @@ elif page == 'Text classification':
 
 # ── PAGE 4: KLASIFIKASI TABULAR (TABNET) ─────────────────────────────────────
 elif page == 'Iris':
-    st.markdown('<div class="iris-title"><small>04 / Regresi logistik</small><h1>Spesies bunga Iris</h1><p>Gunakan contoh atau sesuaikan empat ukuran dalam sentimeter.</p></div>', unsafe_allow_html=True)
+    st.markdown(
+        compact_html("""
+        <div class="mltask">
+          <small>04 · Regresi logistik</small>
+          <h1>Spesies bunga Iris</h1>
+          <p>Gunakan contoh atau sesuaikan empat ukuran kelopak dan mahkota dalam sentimeter.</p>
+        </div>
+        """),
+        unsafe_allow_html=True,
+    )
     presets = {'Sampel A': (5.1, 3.5, 1.4, 0.2), 'Sampel B': (6.4, 3.2, 4.5, 1.5),
                'Sampel C': (6.3, 3.3, 6.0, 2.5)}
     left, right = st.columns([1, 1], gap='large')
     with left:
+        st.markdown(
+            '<div class="ws-step-head"><span class="ws-step-num">1</span><span class="ws-step-title">Pengukuran bunga (cm)</span><span class="ws-step-sub">Masukan</span></div>',
+            unsafe_allow_html=True,
+        )
         choice = st.radio('Contoh pengukuran', list(presets), horizontal=True)
         labels = ['Panjang kelopak', 'Lebar kelopak', 'Panjang mahkota', 'Lebar mahkota']
         values = tuple(st.number_input(label + ' (cm)', min_value=0.1, max_value=20.0,
@@ -784,9 +800,20 @@ elif page == 'Iris':
                 st.session_state.pop('iris_pred', None)
                 st.error(f'Periksa data dan berkas Iris. {exc}')
     with right:
+        st.markdown(
+            '<div class="ws-step-head"><span class="ws-step-num accent">2</span><span class="ws-step-title">Distribusi probabilitas</span><span class="ws-step-sub">Hasil prediksi</span></div>',
+            unsafe_allow_html=True,
+        )
         saved = st.session_state.get('iris_pred')
         if saved and saved[0] == values:
             render_prediction(saved[1], title='Prediksi spesies')
+        elif saved:
+            render_empty_panel(
+                'Pengukuran diperbarui',
+                'Hasil sebelumnya tidak dikaitkan dengan ukuran baru. Klik Identifikasi bunga untuk menghitung ulang.',
+                tag='INPUT BERUBAH',
+                stale=True,
+            )
         else:
             render_empty_panel('Menunggu pengukuran', 'Klik Identifikasi bunga untuk melihat probabilitas tiap spesies.')
     with st.expander('Tentang eksperimen Iris'):
